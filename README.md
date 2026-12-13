@@ -14,7 +14,7 @@
 
 **Posithron** is a next-generation Layer-1 blockchain built on **Cosmos SDK v0.55**. It replaces blind, energy-consuming mining with a symbiotic economic model that **rewards renewable energy production** and **facilitates AI task verification**. 
 
-The network is currently live in a stable testnet phase, having successfully produced over **494,000 blocks** without halting.
+The network is currently live in a stable testnet phase, having successfully produced over **502,000 blocks** without halting.
 
 ---
 
