@@ -1,0 +1,65 @@
+# POSITHRON PROTOCOL — TERM SHEET (Non-Binding)
+
+**Date:** December 2026
+**Status:** For Discussion Purposes Only — Non-Binding
+
+---
+
+## 1. Transaction Overview
+
+| Item | Detail |
+|---|---|
+| **Target** | 100% acquisition of the Posithron Protocol (source code, documentation, brand, deployment architecture) |
+| **Seller** | [m.a.Nourbakhsh / m.a.nourbakhsh@gmail.com] |
+| **Asking Price** | USD 75,000 or best offer (negotiable, within a range of USD 60,000 – 80,000) |
+| **Structure** | Asset Purchase (code, IP, brand) — not equity acquisition |
+| **Payment Method** | USDT (TRC-20) — preferred. Alternative: USDC (ERC-20) or BTC. |
+
+---
+
+## 2. What the Buyer Receives
+
+- Full Go source code (all 11 custom modules, Cosmos SDK v0.55).
+- Complete documentation package (README, Architecture, Consensus Spec, Security Roadmap, Whitepaper, Testnet Guide, Tokenomics, Simulation).
+- Brand assets (logo, dashboard, pitch deck).
+- Deployment architecture and server configuration guide (4-validator testnet, Hetzner).
+- 1-on-1 technical walkthrough session (up to 2 hours) with the seller to explain the custom modules and deployment.
+
+---
+
+## 3. Payment & Delivery Flow
+
+1. **Due Diligence:** Buyer reviews documentation and, if needed, a live demo of the testnet (block height verification via public RPC).
+2. **Term Sheet Signed (Non-Binding):** Both parties agree on price and deliverables.
+3. **Escrow Setup:** Funds (USDT) are deposited into a mutually agreed escrow (recommended: a reputable crypto escrow service or a milestone-based smart contract).[reference:0]
+4. **Code Handover:** Upon escrow confirmation, seller transfers the private GitHub repository to the buyer and provides server access credentials.
+5. **Escrow Release:** Funds are released to the seller after the buyer confirms receipt and access.
+6. **Post-Handover Support:** The technical walkthrough session is scheduled within 7 days of handover.
+
+---
+
+## 4. Disclosures (What the Buyer is Told Upfront)
+
+- This is a **testnet-stage project**. No external audit has been performed. The code has been internally hardened (12 critical vulnerabilities fixed).
+- The current testnet runs on a **single server** (4 validator processes). Multi-server deployment is the buyer's responsibility.
+- The token ticker is **PSTN** (future), but the testnet uses a placeholder denom "stake".
+- The seller will disclose any known limitations in a written **Disclosure Schedule** before final agreement.
+
+---
+
+## 5. Confidentiality
+
+Both parties agree to keep the terms of this transaction confidential until the handover is complete.
+
+---
+
+## 6. Governing Law & Dispute Resolution
+
+This Term Sheet is non-binding and is intended solely as a basis for further discussion. A definitive agreement will be drafted separately.
+
+---
+
+**Signed (indicating intent to proceed):**
+
+Seller: ______________________  Date: __________
+Buyer:  ______________________  Date: __________
