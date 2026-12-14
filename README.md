@@ -1,13 +1,12 @@
 # ⚛️ Posithron Protocol
 
-🌐 **[Earier Live Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
-
-
 ---
 
 <p align="center">
   <img src="Posithron_logo.png" alt="Posithron Logo" width="300"/>
 </p>
+
+🌐 **[Earier Live Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
 
 ![Posithron Live Dashboard](dashboard-live.png)
 
@@ -195,13 +194,9 @@ This historical operational record belongs to an earlier version of the project.
 
 Its deployment consisted of four validator processes running on a single server. It should not be interpreted as a geographically distributed validator network or as evidence of production-level decentralization.
 
-\<p align="center">
-&#x20; \<img src="dashboard-live.png" alt="Historical Posithron Public Testnet Dashboard" width="850">
-\</p>
+![Historical Posithron Public Testnet Dashboard](dashboard-live.png)
 
-\<p align="center">
-&#x20; \<em>Historical dashboard capture from the earlier public testnet.\</em>
-\</p>
+*Historical dashboard from the earlier public testnet.*
 
 ### Updated Acquisition Source
 
@@ -310,10 +305,6 @@ It is not represented as an independently audited, production-ready turnkey Main
 
 ---
 
-\<p align="center">   \*\*Posithron Protocol\*\* \</p>
+---
 
-\<p align="center">   \*Where Intelligence Meets Energy.\* \</p>
-
-\<p align="center">
-&#x20; \<em>Connecting useful computation with renewable energy through a quantum-inspired economic architecture.\</em>
-\</p>
+**Posithron Protocol — Where Intelligence Meets Energy.**
