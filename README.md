@@ -4,104 +4,218 @@
 
 ---
 
-<p align="center">
-  <img src="Posithron_logo.png" alt="Posithron Logo" width="300"/>
-</p>
+## Beyond Energy-Wasting Proof-of-Work
 
-![Posithron Live Dashboard](dashboard-live.png)
+Posithron is a Layer-1 blockchain project built on **Cosmos SDK v0.55**, using CometBFT for Byzantine Fault Tolerant consensus.
 
-### Beyond energy-wasting Proof-of-Work.
+Its central concept is to connect two increasingly important resources — artificial intelligence computation and renewable energy production — through a unified, programmable economic framework.
 
-**Posithron** is a next-generation Layer-1 blockchain built on **Cosmos SDK v0.55**. It replaces blind, energy-consuming mining with a symbiotic economic model that **rewards renewable energy production** and **facilitates AI task verification**. 
-
-The network is currently live in a stable testnet phase, having successfully produced over **502,000 blocks** without halting.
+Rather than treating computation and energy as isolated activities, Posithron explores an economic model in which useful AI workloads and renewable energy contributions can participate in a shared reward system.
 
 ---
 
-## 🌌 The Vision: The End of Blind Computation
+## 🌌 The Vision: Connecting Intelligence and Energy
 
-Since 2009, the blockchain industry has relied on brute force. Miners wage a zero-sum war, burning gigawatts of electricity to find a meaningless hash. We are entering the Age of Artificial Intelligence and Green Energy, where computation and power are the twin pillars of civilization. 
+The next generation of digital infrastructure will depend on two fundamental resources: computational intelligence and sustainable energy.
 
-Posithron is a paradigm shift. We replace **Raw Power** with **Quantum-Inspired Observation**, and **Waste** with **Utility**. The era of destroying the environment for digital security is over; the era of Symbiosis begins.
+Posithron is designed around the idea that these resources should not merely coexist, but interact economically.
 
-The network is currently live in a stable testnet phase, having successfully produced over 502,000 blocks without halting.
+Its architecture combines:
+
+- **AI Utility:** Recording and evaluating useful computational work.
+- **Renewable Energy:** Representing energy contributions through on-chain records.
+- **Interference-Based Economics:** Connecting AI and energy contribution streams through a mathematical reward model.
+- **Network Balance:** Mechanisms designed to address participation, concentration, and economic distribution.
+
+The project's quantum-inspired terminology refers to its mathematical and economic design concepts, not to quantum-computing hardware or quantum-secured consensus.
 
 ---
 
 ## 🔀 How It Works: CometBFT + Interference Rewards
 
-Posithron uses the battle-tested **CometBFT (BFT) consensus** for block production. However, the *distribution of block rewards* is governed by a custom "Quantum-Inspired Interference" formula.
+Posithron uses **CometBFT BFT consensus** for block production and transaction ordering.
 
-Every node operates in two parallel dimensions:
-1.  **Slit A (AI Utility):** Tracking useful AI compute workloads.
-2.  **Slit B (Renewable Energy):** Tracking green energy production (kWh) via on-chain records.
+Its economic layer introduces a custom Quantum-Inspired Interference Reward model.
 
-Before the Verifiable Random Beacon is released, nodes commit to their work. Once the random seed is generated, the network calculates the reward using deterministic mathematics, ensuring absolute predictability across all validator architectures.
+The core reward formula is:
+
+[
+R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
+]
+
+Where:
+
+- **A:** AI-related contribution.
+- **B:** Renewable-energy-related contribution.
+- **α and β:** Weighting parameters for the two contribution streams.
+- **γ:** Interference contribution coefficient.
+- **φ:** Phase parameter used in the interaction term.
+
+The model is designed to reward not only individual contributions, but also the relationship between AI activity and renewable energy participation.
+
+The implementation uses deterministic arithmetic in the identified consensus-critical economic calculation path, including Cosmos SDK `LegacyDec` and a custom deterministic cosine approximation. Further cross-architecture testing remains part of the security roadmap.
 
 ---
 
 ## ⚙️ Economic Model & Interference Rewards
 
-Posithron introduces the "Interference Reward" based on the mathematics of wave interference:
-**R = (α * A + β * B) + γ * 2 * √(A * B) * cos(Phase)**
+Posithron's economic architecture includes several interconnected mechanisms:
 
-*   **cos(Phase):** The phase difference. If AI work is executed exactly when renewable energy is peaking, the phase is zero, and the node receives a **maximum interference bonus**.
-*   **Entanglement Bonus:** Nodes can be randomly paired (AI node + Energy node) to share mutual rewards (70/30 split).
-*   **Casimir Reward & Hawking Evaporation:** Built-in mechanisms for network stability, anti-centralization, and stake management.
+- **Interference Rewards:** A mathematical framework connecting AI and energy contributions.
+- **Entanglement Bonus:** Paired AI and Energy participants share rewards through an implemented **70/30 reward-sharing mechanism**.
+- **Casimir Reward:** A baseline reward concept within the economic model.
+- **Heisenberg:** A mechanism designed to constrain contribution concentration and balance AI/Energy participation.
+- **Hawking:** A stake-management mechanism intended to address excessive concentration.
+- **Tunneling:** A trust and reputation mechanism for network participants.
 
-*Note: All economic math is strictly deterministic (using `LegacyDec` and custom Taylor series) to prevent chain halts.*
-
----
-
-## 🏗️ Live Testnet Modules (Successfully Implemented & Tested)
-
-We have successfully built and tested 11 custom modules on the Cosmos SDK:
-
-**Core Logic & Economics:**
-1. **Cognition (`x/cognition`)**: Manages task creation, result submission, and automated bounty payouts with strict access control.
-2. **GreenEnergy (`x/greenenergy`)**: Records and verifies renewable energy production on-chain.
-3. **Interference (`x/interference`)**: Calculates the core interference reward formula.
-4. **Posithron (`x/posithron`)**: The foundational module and chain parameters.
-
-**Network Stability & Anti-Centralization:**
-5. **Hawking (`x/hawking`)**: Implements stake evaporation and burning for highly centralized nodes.
-6. **Heisenberg (`x/heisenberg`)**: Limits AI and Energy shares to prevent single-node dominance.
-7. **Casimir (`x/casimir`)**: Provides baseline vacuum rewards for active nodes.
-8. **Tunneling (`x/tunneling`)**: Manages trust scores and reputation for nodes.
-
-**Randomness & Pairing:**
-9. **QRNG (`x/qrng`)**: Quantum-Inspired Randomness Provider (block-hash based).
-10. **Entanglement (`x/entanglement`)**: Pairs AI nodes with Energy nodes for reward sharing.
-11. **AI Work (`x/aiwork`)**: Legacy module for AI compute tracking (Phase 1).
+These mechanisms form part of the project's broader economic design. Their long-term incentive effects and real-world performance require further simulation, stress testing, and validation.
 
 ---
 
-## 🔐 Security & Stability
+## 🏗️ Modular Architecture
 
-- **502,000+ Blocks Produced:** Proven stability over months of continuous operation.
-- **Deterministic Math:** Zero `float64` in state transitions. Custom `LegacyDec` and `deterministicCos()` prevent Chain-Halts.
-- **Access Control:** Bounties, stake evaporation, and task updates are strictly guarded by owner/assigned-agent checks.
-- **Internal Audit Completed:** 12 critical and logical vulnerabilities were found and fixed. 
+Posithron is structured as a modular Cosmos SDK blockchain, with dedicated modules for its core functions.
 
-Read the full **[Security Roadmap](SECURITY_ROADMAP.md)** for threat models and future plans.
+### Core and Economic Modules
+
+1. **Cognition (`x/cognition`)**
+   Manages AI-related tasks, result submission, and bounty workflows.
+
+2. **GreenEnergy (`x/greenenergy`)**
+   Provides the on-chain structure for renewable energy contribution records.
+
+3. **Interference (`x/interference`)**
+   Implements the core interference-based reward logic.
+
+4. **Entanglement (`x/entanglement`)**
+   Supports pairing AI and Energy participants within the economic architecture, including the implemented 70/30 reward-sharing mechanism.
+
+5. **Posithron (`x/posithron`)**
+   Provides foundational chain functionality and project-specific parameters.
+
+### Network and Economic Mechanisms
+
+6. **Hawking (`x/hawking`)**
+   Implements stake-management and anti-concentration logic.
+
+7. **Heisenberg (`x/heisenberg`)**
+   Implements contribution-balancing mechanisms.
+
+8. **Casimir (`x/casimir`)**
+   Supports the baseline reward mechanism.
+
+9. **Tunneling (`x/tunneling`)**
+   Manages trust and reputation-related records.
+
+### Randomness and Participation
+
+10. **QRNG (`x/qrng`)**
+    Provides a quantum-inspired, block-hash-based randomness component. It should not be interpreted as a hardware quantum random number generator.
+
+11. **AI Work (`x/aiwork`)**
+    A legacy module retained for backward compatibility. Its planned deprecation or neutralization is documented in the development roadmap.
 
 ---
 
-## 💼 Acquiring Posithron
+## 🧪 Testnet and Development Status
 
-This project is currently available for acquisition. The buyer will receive the full source code, deployment architecture, documentation, and brand assets. 
+The Posithron project has an operational testnet history and an updated acquisition source.
 
-👉 **[Read the Sales Summary & Valuation](SALES_SUMMARY.md)**
+The earlier public testnet successfully produced more than **502,000 blocks**. This history belongs to an earlier version of the project.
+
+The updated acquisition source has separately been executed in a controlled development environment, demonstrating:
+
+- Block production.
+- Block finalization.
+- Application state commitment.
+
+The updated source has not been deployed to the public testnet.
+
+\<p align="center">   \<img src="dashboard-live.png" alt="Posithron Live Testnet Dashboard" width="850"> \</p>
+
+\<p align="center">   \<em>Historical public testnet dashboard\</em> \</p>
+
+The historical public testnet used four processes on a single server. It should not be interpreted as a geographically distributed validator network or as evidence of production-level decentralization.
 
 ---
 
-## 📄 Read the Full Whitepaper
+## 🔐 Security and Development Status
 
-For complete mathematical proofs, tokenomics, and the original vision, read our whitepaper here:
-👉 **[Read the Posithron Whitepaper](Posithron_whitepaper.md)**
+Security and deterministic execution are important design priorities for Posithron.
+
+The updated acquisition source includes internal security improvements documented in the project's Security Roadmap.
+
+### Implemented improvements in the updated source
+
+- Deterministic arithmetic improvements in the identified economic calculation path.
+- Use of `LegacyDec` and a custom deterministic cosine approximation.
+- Authorization checks in important state-mutating operations.
+- Numeric input validation in relevant execution paths.
+- Improved error propagation in relevant state-read operations.
+- Alignment of Heisenberg-related economic logic.
+
+### Security disclosures
+
+- The updated source has demonstrated execution in a controlled development environment.
+- The historical public testnet is based on an earlier version.
+- The updated acquisition source has not been deployed to the public testnet.
+- The earlier public testnet infrastructure was hosted on a single server.
+- No independent third-party security audit has been completed.
+- No public bug bounty program has been established.
+- The project is not represented as production-ready Mainnet software.
+
+For the detailed threat model, implemented protections, known limitations, and future security work, see:
+
+[**SECURITY_ROADMAP.md**](SECURITY_ROADMAP.md)
 
 ---
 
-> *"Posithron is not an altcoin. It is an evolution. It transforms the blockchain into a decentralized engine for human progress, fueling AI with green energy, and securing the network with quantum-inspired mathematical models."*
+## 💼 Project Acquisition
 
-**Join the Posithron Revolution.**
+**Posithron Protocol is available for acquisition.**
+
+This is an opportunity to acquire an existing blockchain architecture, source-code asset, economic design, and technical documentation rather than begin the development process from zero.
+
+The project is intended as a strategic foundation for a blockchain, AI infrastructure, renewable-energy, or Web3 development team seeking to evaluate and further develop this concept.
+
+### Acquisition materials
+
+Subject to the agreed transaction and due-diligence process, the acquisition package includes:
+
+- Project source code.
+- Relevant repositories and development history.
+- Modular blockchain architecture.
+- Technical specifications and project documentation.
+- Economic model and tokenomics materials.
+- Testnet and deployment documentation.
+- Project brand and visual assets.
+- Technical handover support as agreed.
+
+The project is offered in its current development state, with its implemented components, documented limitations, and future development roadmap.
+
+**For acquisition details and indicative pricing, see:**
+
+👉 [SALES_SUMMARY.md — Sales Summary & Valuation](SALES_SUMMARY.md)
+
+---
+
+## 📚 Project Documentation
+
+| Document                                     | Description                                                   |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| [Whitepaper](Posithron_whitepaper.md)        | Project vision, economic concepts, and overall design         |
+| [Architecture](ARCHITECTURE.md)              | Modular architecture and system organization                  |
+| [Consensus Specification](CONSENSUS_SPEC.md) | Consensus and economic execution concepts                     |
+| [Security Roadmap](SECURITY_ROADMAP.md)      | Security architecture, threat model, limitations, and roadmap |
+| [Testnet Guide](TESTNET_GUIDE.md)            | Testnet-related documentation                                 |
+| [Sales Summary](SALES_SUMMARY.md)            | Acquisition overview and indicative valuation                 |
+| [Pitch Deck](PITCH_DECK.md)                  | Project presentation                                          |
+
+---
+
+> **Posithron explores a different relationship between blockchain economics, artificial intelligence, and renewable energy — turning computational utility and sustainable power into connected elements of a shared economic architecture.**
+
+\<p align="center">
+&#x20; \<strong>Posithron Protocol — Where Intelligence Meets Energy.\</strong>
+\</p>
+
