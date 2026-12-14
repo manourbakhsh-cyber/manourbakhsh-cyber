@@ -2,13 +2,20 @@
 
 🌐 **[Live Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
 
-\<p align="center">
-&#x20; \<img src="Posithron_logo.png" alt="Posithron Protocol Logo" width="300">
-\</p>
 
-\<p align="center">   \*\*Where Intelligence Meets Energy\*\* \</p>
+---
 
-\<p align="center">   
+<p align="center">
+  <img src="Posithron_logo.png" alt="Posithron Logo" width="300"/>
+</p>
+
+![Posithron Live Dashboard](dashboard-live.png)
+
+### Beyond energy-wasting Proof-of-Work.
+
+**Posithron** is a next-generation Layer-1 blockchain built on **Cosmos SDK v0.55**. It replaces blind, energy-consuming mining with a symbiotic economic model that **rewards renewable energy production** and **facilitates AI task verification**. 
+
+The network is currently live in a stable testnet phase, having successfully produced over **502,000 blocks** without halting.
 
 ---
 
