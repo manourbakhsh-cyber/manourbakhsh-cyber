@@ -6,7 +6,7 @@
   <img src="Posithron_logo.png" alt="Posithron Logo" width="300"/>
 </p>
 
-🌐 **[Earier Live Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
+🌐 **[Historical public Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
 
 ![Posithron Live Dashboard](dashboard-live.png)
 
