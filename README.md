@@ -6,20 +6,19 @@
   <img src="Posithron_logo.png" alt="Posithron Logo" width="300"/>
 </p>
 
-🌐 **[Historical public Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
+🌐 **[Pioneering Testnet Dashboard](http://2.31.176.251)** · 🧪 **[Testnet Guide](TESTNET_GUIDE.md)** · 📄 **[Whitepaper](Posithron_whitepaper.md)** · 📊 **[Pitch Deck](PITCH_DECK.md)** · 🏗️ **[Architecture](ARCHITECTURE.md)** · ⚙️ **[Consensus Spec](CONSENSUS_SPEC.md)** · 🔐 **[Security Roadmap](SECURITY_ROADMAP.md)** · 💼 **[Sales Summary](SALES_SUMMARY.md)**
 
 ![Posithron Live Dashboard](dashboard-live.png)
 
 ### Beyond Energy-Wasting Proof-of-Work
 
-Posithron is a next-generation Layer-1 blockchain project built on Cosmos SDK v0.55 and powered by CometBFT BFT consensus.
+Posithron is a next-generation Layer-1 blockchain project built on **Cosmos SDK v0.55** and powered by **CometBFT BFT consensus**.
 
-Its vision is to move beyond energy-intensive mining economics by introducing a symbiotic application-level economic model that connects renewable energy contributions with useful AI computation.
+Its vision is to move beyond energy-intensive mining economics by introducing a symbiotic application-level economic model that connects **renewable energy contributions with useful AI computation**.
 
 Rather than treating energy and computation as isolated resources, Posithron explores a framework in which both can participate in a shared economic reward architecture.
 
-The earlier public testnet successfully produced more than 502,000 blocks. This historical achievement belongs to an earlier software version. The updated acquisition source has separately demonstrated block production, block finalization, and application state commitment in a controlled development environment.
-
+The **Pioneering Live Testnet** remains online and continues to produce blocks. It has produced more than **502,000 blocks** and represents the project's pioneering software generation. Separately, the updated acquisition source has demonstrated block production, block finalization, and application state commitment in a controlled development environment.
 ---
 
 ## 🌌 1. Project Overview
