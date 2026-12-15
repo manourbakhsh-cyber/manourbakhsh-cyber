@@ -82,7 +82,7 @@ The project is offered in its current state, together with its existing technica
 | Blockchain framework | Cosmos SDK v0.55 |
 | Consensus engine | CometBFT BFT |
 | Blockchain architecture | Layer-1 application-specific blockchain |
-| Economic framework | Proof-of-Useful-Output (PoUO) concepts |
+| Economic framework | Proof of Useful Observation (PoUO) concepts |
 | Application logic | Energy-oriented rewards and AI-related computation |
 | Deterministic arithmetic | `LegacyDec` and scoped deterministic calculation improvements |
 | Hash derivation | Deterministic Hash-Based Derivation |
