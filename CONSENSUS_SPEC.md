@@ -102,7 +102,7 @@ Where:
 - \(\alpha\): AI contribution weighting parameter.
 - \(\beta\): Energy contribution weighting parameter.
 - \(\gamma\): Interference coefficient.
-- \(\phi\): Phase parameter.
+- \(\phi\): A deterministic phase value derived from the task identifier, block AppHash, and block height, used as the input to the cosine term. It is not derived from energy-production timestamps or peak-generation alignment..
 
 The first component represents weighted contributions. The second introduces an interaction term between the two contribution categories.
 
