@@ -1,151 +1,386 @@
 # Posithron Testnet Guide
 
-Welcome to the Posithron Testnet! This network is running 24/7 on a dedicated Hetzner server, allowing you to interact with 11 custom Cosmos SDK modules.
+**Pioneering Live Testnet — Earlier Software Generation**
+
+Welcome to the Posithron Testnet! This guide explains how to connect to the publicly accessible testnet, request test tokens, and interact with the network.
+
+> **Important — Version Distinction:** This public testnet represents an earlier software generation of Posithron. It is not the updated acquisition-ready source. The updated source has been executed separately in a controlled development environment and has not been deployed to this public testnet.
 
 ---
 
 ## 🌐 Network Information
 
-- **Live Dashboard:** http://2.31.176.251
-- **RPC Endpoint:** http://2.31.176.251:26657
-- **Chain ID:** posithron-multi
-- **Denom:** stake (testnet placeholder)
-- **Token Ticker (future):** PSTN
-- **Address Prefix:** cosmos (current testnet)
-- **Block Time:** ~5 seconds
+| Parameter | Value |
+|---|---|
+| **Chain ID** | `posithron-multi` |
+| **Denomination** | `stake` (testnet placeholder) |
+| **Address Prefix** | `cosmos` |
+| **RPC Endpoint** | `http://2.31.176.251:26657` |
+| **Faucet** | `POST http://2.31.176.251/faucet/` |
+| **Dashboard** | `http://2.31.176.251` |
+| **Block Time** | Approximately 5 seconds |
+| **Validator Processes** | 4 (single-server deployment) |
+| **Block Height** | 546,000+ (December 2026 snapshot) |
+
+> **Note:** The public testnet uses the placeholder denomination `stake`. The future token ticker `PSTN` is not active on this testnet.
 
 ---
 
-## 🛡️ How to Verify the Network is Live (Before You Start)
+## 🛡️ Verify the Network is Live
 
-You can verify that the network is actively producing blocks without needing any special access. Run these commands in your terminal:
+Before interacting with the network, you can verify that it is actively producing blocks.
 
 **1. Check the current block height:**
+
+```bash
+curl -s http://2.31.176.251:26657/status | jq '.result.sync_info.latest_block_height'
+```
+
+**2. Check block production:**
+
+Run the following command twice, approximately five seconds apart:
+
+```bash
+echo "Block 1:"
 curl -s http://2.31.176.251:26657/status | jq '.result.sync_info.latest_block_height'
 
-**2. Check if blocks are actively being produced (run this twice, 5 seconds apart):**
-echo "Block 1:"; curl -s http://2.31.176.251:26657/status | jq '.result.sync_info.latest_block_height'; sleep 5; echo "Block 2 (after 5s):"; curl -s http://2.31.176.251:26657/status | jq '.result.sync_info.latest_block_height'
-*If the second number is higher, the network is live.*
+sleep 5
 
-**3. Check the number of active validators:**
+echo "Block 2 (after 5s):"
+curl -s http://2.31.176.251:26657/status | jq '.result.sync_info.latest_block_height'
+```
+
+If the second number is higher, the network is actively producing blocks.
+
+**3. Check the validator count:**
+
+```bash
 curl -s http://2.31.176.251:26657/validators | jq '.result.validators | length'
-*You should see 4.*
+```
+
+The documented deployment consists of four validator processes.
+
+**Historical Network Record:** The earlier public testnet has produced more than **546,000 blocks** and remains operational as of the December 2026 reporting period.
 
 ---
 
 ## 🚰 Step 1: Get Test Tokens
 
-There is no public faucet deployed on this testnet. To request test tokens:
-1. Send your wallet address (starting with cosmos1...) to the maintainer via GitHub Issues.
-2. You will receive test tokens for development purposes.
+The public testnet provides a Faucet API for requesting test tokens.
 
-> **Note:** Test tokens have no real monetary value.
+Send a POST request with your Cosmos address:
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"address": "<your-cosmos-address>"}' \
+  http://2.31.176.251/faucet/
+```
+
+**Example:**
+
+```bash
+curl -X POST \
+  -d '{"address": "cosmos12s6exhvncklt6k40wg3gy72ga5u3aztynqhlrw"}' \
+  http://2.31.176.251/faucet/
+```
+
+**Example response:**
+
+```json
+{
+  "status": "ok",
+  "output": "...txhash: ..."
+}
+```
+
+**Faucet allocation:** 1,000,000 `stake` per request, subject to availability.
+
+> **Note:** Test tokens have no real monetary value. The Faucet is rate-limited and may be temporarily unavailable during maintenance.
 
 ---
 
-## 🛠️ Step 2: Install the Binary (For Developers)
+## 🛠️ Step 2: Build the Binary (Authorized Developers)
 
-Clone the repository and build the binary:
+The Posithron source repository is private. Developers with authorized repository access can build the binary from source.
 
-git clone https://github.com/manourbakhsh-cyber/Posithron.git
-cd Posithron/posithron_chain
+**Requirements:**
+- Go 1.26+
+- The `buf` tool for Protocol Buffer generation, when required.
+
+**Build from source:**
+
+```bash
+git clone <authorized-repository-url>
+cd posithron_chain
+
 go build -o posithrond ./cmd/posithrond
-chmod +x posithrond
-./posithrond --help
 
-**Requirements:** Go 1.26+ and the buf tool for proto generation (if modifying protos).
+chmod +x posithrond
+
+./posithrond --help
+```
+
+The repository URL is provided to authorized developers through the project's access arrangements.
+
+The resulting binary is compiled for the target architecture of the build environment.
 
 ---
 
-## ✅ Step 3: Create a Task (Cognition Module)
+## ⚙️ Step 3: Configure the CLI
+
+Before sending transactions or querying the network, configure the CLI to connect to the public testnet.
+
+### Option A: Configure `client.toml`
+
+Edit:
+
+```bash
+~/.posithron/config/client.toml
+```
+
+Set:
+
+```toml
+chain-id = "posithron-multi"
+node = "tcp://2.31.176.251:26657"
+```
+
+After saving the configuration, query commands can use the configured public RPC without repeatedly specifying the node.
+
+### Option B: Specify the Node Explicitly
+
+For transactions, use both `--node` and `--chain-id`:
+
+```bash
+./posithrond tx ... \
+  --node http://2.31.176.251:26657 \
+  --chain-id posithron-multi
+```
+
+For queries, use `--node`:
+
+```bash
+./posithrond query ... \
+  --node http://2.31.176.251:26657
+```
+
+> **Important:** Query commands typically do not accept `--chain-id`. Use `--node` for queries and both flags for transactions.
+
+---
+
+## ✅ Step 4: Create a Task — Cognition Module
 
 Create a task with a bounty for AI agents:
 
-./posithrond tx cognition create-task "Analyze Q4 data" 100stake --assigned-agent <your-agent-address> --from <your-key-name> --chain-id posithron-multi --keyring-backend test --yes --gas 200000 --gas-prices 0.1stake
+```bash
+./posithrond tx cognition create-task "Analyze Q4 data" 100stake \
+  --from <your-key-name> \
+  --chain-id posithron-multi \
+  --node http://2.31.176.251:26657 \
+  --keyring-backend test \
+  --yes --gas 200000 --gas-prices 0.1stake
+```
 
-> **Optional:** If you include the --assigned-agent flag, only that specific address will be able to submit the result. If you omit it, anyone can submit.
+Replace `<your-key-name>` with the name of the local key you intend to use.
 
----
-
-## ⚡ Step 4: Record Green Energy
-
-Record your renewable energy production:
-
-./posithrond tx greenenergy record-energy 500 "solar" --from <your-key-name> --chain-id posithron-multi --keyring-backend test --yes --gas 200000 --gas-prices 0.1stake
-
----
-
-## 🔗 Step 5: Entangle Nodes
-
-Pair an AI node with an Energy node to share rewards (70/30 split):
-
-./posithrond tx entanglement entangle-nodes <ai-node-address> <energy-node-address> --from <your-key-name> --chain-id posithron-multi --keyring-backend test --yes --gas 200000 --gas-prices 0.1stake
+The task identifier returned by the transaction is used when submitting the result.
 
 ---
 
-## 📝 Step 6: Submit an AI Result
+## ⚡ Step 5: Record Green Energy
 
-Submit the result of a task you have been assigned to:
+Record an energy-related contribution:
 
-./posithrond tx cognition submit-result <task-id> "The analyzed Q4 data shows..." --ai-quality 0.95 --from <your-key-name> --chain-id posithron-multi --keyring-backend test --yes --gas 200000 --gas-prices 0.1stake
+```bash
+./posithrond tx greenenergy record-energy 500 "solar" \
+  --from <your-key-name> \
+  --chain-id posithron-multi \
+  --node http://2.31.176.251:26657 \
+  --keyring-backend test \
+  --yes --gas 200000 --gas-prices 0.1stake
+```
 
-> **Note:** The --ai-quality flag accepts a decimal value (e.g., 0.95). Values below the theta parameter (default 0.7) or negative values will be rejected.
+**Input fields:**
+
+- `amount`: An integer value.
+- `source`: A string identifying the energy source, such as `solar`.
+
+**Unit clarification:** The `amount` field is an integer in the current testnet implementation. No physical energy unit such as kWh is defined for this field.
 
 ---
 
-## 🔍 Step 7: Query the Network
+## 🔗 Step 6: Entangle Nodes
 
-- List tasks: ./posithrond query cognition list-task-record
-- List energy records: ./posithrond query greenenergy list-energy-record
-- Check balance: ./posithrond query bank balances <your-address>
-- Check reward records: ./posithrond query interference list-reward-record
-- Check trust scores: ./posithrond query tunneling list-trust-record
+Pair an existing AI Node with an existing Energy Node:
+
+```bash
+./posithrond tx entanglement entangle-nodes <ai-node-address> <energy-node-address> \
+  --from <your-key-name> \
+  --chain-id posithron-multi \
+  --node http://2.31.176.251:26657 \
+  --keyring-backend test \
+  --yes --gas 200000 --gas-prices 0.1stake
+```
+
+Both addresses must correspond to valid nodes available on the network.
+
+### Verified 70/30 Reward Sharing
+
+The conditional reward-sharing mechanism was tested on the public testnet.
+
+When an Energy Node is associated with a submission:
+
+- **70%** of the applicable bounty is allocated to the Agent.
+- **30%** is allocated to the associated Energy Node.
+
+For the verified test involving a `100 stake` bounty, the Energy Node received `30 stake` and the Agent received `70 stake` before accounting for transaction fees.
+
+This allocation applies conditionally when the Energy Node is associated with the submission.
 
 ---
 
-## 📊 Step 8: Watch the Dashboard
+## 📝 Step 7: Submit an AI Result
 
-Open the live dashboard to see blocks and network activity in real-time:
+Submit the result for an existing task:
 
-👉 **http://2.31.176.251**
+```bash
+./posithrond tx cognition submit-result <task-id> "The analyzed Q4 data shows..." \
+  --from <your-key-name> \
+  --chain-id posithron-multi \
+  --node http://2.31.176.251:26657 \
+  --keyring-backend test \
+  --yes --gas 200000 --gas-prices 0.1stake
+```
+
+Replace `<task-id>` with the actual identifier of the task.
+
+Use the appropriate local signing key for the submitting Agent.
+
+---
+
+## 🔍 Step 8: Query the Network
+
+The following commands can be used to inspect network records and account balances.
+
+```bash
+# List tasks
+./posithrond query cognition list-task-record \
+  --node http://2.31.176.251:26657
+
+# List energy records
+./posithrond query greenenergy list-energy-record \
+  --node http://2.31.176.251:26657
+
+# Check account balance
+./posithrond query bank balances <your-address> \
+  --node http://2.31.176.251:26657
+
+# Check trust records
+./posithrond query tunneling list-trust-record \
+  --node http://2.31.176.251:26657
+
+# Check validators
+./posithrond query staking validators \
+  --node http://2.31.176.251:26657
+```
+
+### Verify a Transaction
+
+To inspect a transaction using its hash:
+
+```bash
+./posithrond query tx <transaction-hash> \
+  --node http://2.31.176.251:26657 \
+  --output json
+```
+
+---
+
+## 📊 Step 9: Watch the Dashboard
+
+Open the public dashboard to observe block production and network activity:
+
+**Dashboard:** http://2.31.176.251
+
+The dashboard represents the Pioneering Live Testnet and its earlier software generation.
 
 ---
 
 ## 🧪 What You Can Test
 
-- ✅ **Create tasks** and submit results (with access control via --assigned-agent).
-- ✅ **Record green energy** and see its effect on quantum-inspired rewards.
-- ✅ **Entangle nodes** and observe the 70/30 bounty split.
-- ✅ **Watch the Interference Reward** formula in action (deterministic LegacyDec math).
-- ✅ **Observe the Hawking Evaporation** penalty (actual stake burning) on large nodes.
-- ✅ **Verify determinism:** All reward calculations use fixed-point decimals (no float64).
+The following operations have been exercised on the public testnet:
+
+- ✅ **Create tasks** using the Cognition module.
+- ✅ **Record energy-related contributions** using the GreenEnergy module.
+- ✅ **Entangle Nodes** using the Entanglement module.
+- ✅ **Submit task results** using the Cognition module.
+- ✅ **Observe conditional 70/30 reward sharing** between an Agent and an associated Energy Node.
+- ✅ **Query network records, account balances, and validators.**
+- ✅ **Monitor live block production** through the public RPC and dashboard.
+
+### Verified Public Testnet Transactions
+
+The following transaction hashes correspond to the reported testnet execution sequence:
+
+| Operation | Transaction Hash |
+|---|---|
+| Create Task | `26190D473B4B66793BEE431F7EF988F821CE8901C65F6BB31B6EFA2608AF9C6A` |
+| Record Energy | `AF8F362DB97DAADAC7AACA3FEC6AE2C32FCAF65C7E7378D7321943DBAB16D0FA` |
+| Entangle Nodes | `5A7F489EFB5C548219658CC14B1C1E3A4475CF8CA1CA13074C268F3997D16745` |
+| Submit Result | `89A7135A81441BF7FDB3853B4EFC4C84B61AD66EEB4AD43802CBABE2CE6461EE` |
+
+These transaction identifiers can be used with the `query tx` command above to inspect the recorded transactions.
 
 ---
 
-## 🔐 Security Notes (Testnet)
+## 🔐 Security Notes
 
 - ⚠️ This is a testnet. **Do not use real funds.**
-- ⚠️ All 4 validator processes currently run on a single server (single point of failure).
-- ⚠️ No external audit has been performed yet.
-- ✅ The code has been internally hardened (see SECURITY_ROADMAP.md).
+- ⚠️ All four validator processes currently run on a single server, creating a single point of failure.
+- ⚠️ No independent third-party security audit has been performed.
+- ⚠️ The public testnet represents an earlier software generation.
+- ⚠️ The updated acquisition source is maintained separately and has not replaced the public testnet.
+- ⚠️ The testnet denomination `stake` has no real monetary value.
+- ⚠️ Never share private keys, passwords, or wallet credentials when interacting with the testnet.
 
 ---
 
 ## 🛠️ Troubleshooting
 
-- **RPC unreachable?** Verify the server is running using the curl commands in Section 2.
-- **Transaction fails?** Check your gas settings and balance.
-- **Proto generation?** Use: ~/bin/buf generate --template proto/buf.gen.gogo.yaml
+**RPC unreachable?**
+
+Check the network using the `curl` commands in the Verify the Network is Live section.
+
+**Transaction fails?**
+
+Check:
+- Your account balance.
+- The transaction arguments.
+- The selected signing key.
+- The gas limit and gas price.
+- The connection to the public RPC.
+
+**Faucet unavailable?**
+
+The Faucet is rate-limited. Try again later.
+
+**Proto generation issues?**
+
+Ensure that the required `buf` tool is installed and use the generation configuration available in the authorized source repository.
 
 ---
 
 ## 📚 References
 
-- 🏗️ Architecture: ARCHITECTURE.md
-- ⚙️ Consensus Spec: CONSENSUS_SPEC.md
-- 🔐 Security Roadmap: SECURITY_ROADMAP.md
-- 📄 Whitepaper: Posithron_whitepaper.md
+- 🏗️ Architecture: `ARCHITECTURE.md`
+- ⚙️ Consensus Specification: `CONSENSUS_SPEC.md`
+- 🔐 Security Roadmap: `SECURITY_ROADMAP.md`
+- 📄 Whitepaper: `Posithron_whitepaper.md`
+- 💼 Sales Summary: `SALES_SUMMARY.md`
 
 ---
 
 **Happy Testing! ⚛️**
+
+**Posithron Protocol — Where Intelligence Meets Energy.**
