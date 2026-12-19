@@ -1,6 +1,6 @@
 # ⚙️ Posithron Protocol — Consensus Specification
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Technical Specification  
 **Last Updated:** December 2026
 
@@ -13,34 +13,38 @@ Posithron Protocol is a Cosmos SDK-based blockchain application that uses CometB
 The architecture separates two distinct responsibilities:
 
 - **Blockchain Consensus:** CometBFT is responsible for block proposal, validator voting, block commitment, and finality.
-- **Application-Level Economic Logic:** The Cosmos SDK application executes transactions, updates application state, and applies Posithron's contribution and reward mechanisms.
+- **Application-Level Economic Logic:** The Cosmos SDK application executes transactions, updates application state, and applies Posithron's contribution and economic mechanisms.
 
 Posithron's Proof of Useful Observation (PoUO) is an application-level economic framework. It describes the protocol's approach to evaluating and connecting useful AI-related activity and renewable energy contributions.
 
 **PoUO does not replace CometBFT, select the winning block, or independently provide blockchain consensus.** The underlying consensus and finality mechanism remains CometBFT.
 
-The protocol's economic architecture includes contribution calculations, deterministic hash-based derivation in the identified implementation path, reward-sharing mechanisms, and specialized economic modules.
+The protocol's economic architecture includes contribution calculations, deterministic hash-based derivation in the identified implementation path, conditional task-bounty allocation, and specialized economic modules.
 
-## 2. Task Submission and Reward Execution Flow
+## 2. Task Submission and Economic Execution Flow
 
 ### 2.1 Application-Level Execution
 
-The current implementation processes AI task results through the `SubmitResult` message handler.
+The current updated acquisition-source implementation processes AI task results through the `SubmitResult` message handler.
 
-There is no separate application-level cryptographic Commit-Reveal protocol implemented in this workflow. The previously used terms such as Commit Phase, Observation Phase, Reveal Phase, and Collapse Phase should therefore not be interpreted as independent execution stages in the current code.
+There is no separate application-level cryptographic Commit-Reveal protocol implemented in this workflow. Previously used terms such as Commit Phase, Observation Phase, Reveal Phase, and Collapse Phase should therefore not be interpreted as independent execution stages in the current code.
 
-The actual `SubmitResult` processing sequence is:
+The documented `SubmitResult` processing sequence is:
 
 1. **Task Retrieval:** The application retrieves the relevant task record.
-2. **Authorization:** The handler checks the applicable assigned-agent and signer authorization conditions.
-3. **Input Validation:** The submitted `ai_quality` value is parsed and validated.
-4. **Energy Data Retrieval:** Relevant energy records are traversed through the application state using the applicable `Walk` operation.
-5. **Economic Calculation:** The application calculates the relevant contribution and reward values.
-6. **Heisenberg Processing:** Heisenberg trade-off logic is applied consistently with the documented rules across relevant execution paths.
-7. **Entanglement Processing:** The applicable participant-pairing and reward-sharing logic is executed when its conditions are satisfied.
-8. **Bank Transfer:** The corresponding reward transfers are executed through the Cosmos SDK bank functionality.
+2. **Authorization:** The handler checks applicable assigned-agent and signer authorization conditions.
+3. **Input Validation:** The submitted `ai_quality` value is parsed and validated according to the implemented rules.
+4. **Energy Data Retrieval:** Relevant energy records are traversed through application state using the applicable `Walk` operation.
+5. **Economic Calculation:** The application processes the contribution inputs and calculates the economic score.
+6. **Heisenberg Processing:** The documented conditional cross-dampening rules are applied to the relevant contribution inputs.
+7. **Value Separation:** The calculated economic score (`rewardInt`) remains distinct from the predefined task payment (`task.Bounty`).
+8. **Entanglement Processing:** When the applicable Energy Node association is present, the task bounty is allocated according to the implemented 70/30 arrangement.
+9. **Bank Transfer:** The corresponding task-bounty transfers are executed through the Cosmos SDK bank functionality.
+10. **State Updates and Finalization:** Relevant application state changes are committed through the normal block-finalization lifecycle.
 
 The exact operations performed depend on the task and applicable application-state conditions. Not every economic mechanism necessarily executes for every submission.
+
+**Important:** The economic score does not determine the transferable task payment. `rewardInt` and `task.Bounty` are separate application values.
 
 ### 2.2 Relationship with CometBFT
 
@@ -48,19 +52,20 @@ The application-level sequence above operates within the normal Cosmos SDK and C
 
 CometBFT is responsible for consensus on the block containing the transaction. The Cosmos SDK application executes the transaction's message handler and applies the resulting state transitions.
 
-The application-level task and reward workflow is therefore distinct from CometBFT's internal Propose, Prevote, Precommit, and Commit consensus steps.
+The application-level task and economic workflow is therefore distinct from CometBFT's internal Propose, Prevote, Precommit, and Commit consensus steps.
 
 ## 3. Randomness Generation and Determinism
 
 ### 3.1 Deterministic Hash-Based Derivation
 
-The identified implementation path documents a hash-based derivation using the following expression:
+The identified updated implementation path documents a hash-based derivation using the following expression:
 
 ```text
-seed = SHA256(TaskID + AppHash + BlockHeight)
+seedData = TaskID + AppHash + BlockHeight
+seed = SHA256(seedData)
 ```
 
-This operation derives a deterministic hash value from the task identifier, application hash, and block height.
+The implementation constructs the input from the task identifier, block application hash, and block height, then derives a deterministic hash value.
 
 Given identical inputs and identical input encoding, the SHA-256 operation produces the same output. This supports reproducibility of the derived value wherever the same inputs are available.
 
@@ -76,19 +81,27 @@ This mechanism must be described accurately:
 
 Accordingly, the mechanism should not be described as a cryptographically verified random beacon or as a guarantee of unpredictable randomness.
 
-### 3.3 QRNG Module
+### 3.3 Phase Derivation
+
+In the identified updated implementation path, the phase input is derived from the hash-based value using a bounded integer range.
+
+The phase is not derived from energy-production timestamps, solar-generation peaks, or an observed temporal alignment between AI activity and energy production.
+
+The phase derivation should be understood as a deterministic computational input to the cosine term, not as proof of physical synchronization between AI computation and renewable-energy generation.
+
+### 3.4 QRNG Module
 
 The project includes a module named `QRNG`.
 
-In the current documented implementation, this module uses blockchain-related data and block-hash-based inputs. The name reflects the project's quantum-inspired terminology and does not indicate the presence of a physical quantum random number generator or dedicated quantum hardware.
+In the current documented implementation, the relevant derivation uses blockchain-related data and block-hash-based inputs. The name reflects the project's quantum-inspired terminology and does not indicate the presence of a physical quantum random number generator or dedicated quantum hardware.
 
 Further analysis of randomness quality, input manipulation, and adversarial conditions remains part of future security validation.
 
-## 4. Reward Calculation and Determinism
+## 4. Economic Score Calculation and Determinism
 
-### 4.1 Interference-Based Reward Model
+### 4.1 Interference-Based Economic Score Model
 
-Posithron's economic model uses an interference-based expression connecting AI-related and renewable energy-related contributions:
+Posithron's economic model uses an interference-based expression connecting AI-related and renewable-energy-related contribution inputs:
 
 \[
 R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
@@ -96,17 +109,27 @@ R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
 
 Where:
 
-- \(R\): Combined reward expression.
-- \(A\): AI-related contribution.
-- \(B\): Renewable energy-related contribution.
-- \(\alpha\): AI contribution weighting parameter.
-- \(\beta\): Energy contribution weighting parameter.
-- \(\gamma\): Interference coefficient.
-- \(\phi\): A deterministic phase value derived from the task identifier, block AppHash, and block height, used as the input to the cosine term. It is not derived from energy-production timestamps or peak-generation alignment..
+| Symbol | Meaning |
+|---|---|
+| \(R\) | Mathematical expression used to derive the economic score |
+| \(A\) | AI-related contribution input |
+| \(B\) | Renewable-energy-related contribution input |
+| \(\alpha\) | AI contribution weighting parameter |
+| \(\beta\) | Energy contribution weighting parameter |
+| \(\gamma\) | Interference coefficient |
+| \(\phi\) | Deterministic phase input used in the cosine term |
 
-The first component represents weighted contributions. The second introduces an interaction term between the two contribution categories.
+The first component represents weighted individual contribution inputs. The second introduces an interaction term between the two contribution categories.
 
-This formula describes the application's economic model. It does not define or replace the underlying CometBFT consensus algorithm.
+In the updated acquisition source, the calculation is processed into an integer economic score (`rewardInt`), with the applicable score modifiers.
+
+**The calculated economic score is not the transferable task payment.**
+
+The actual payment is determined separately by the predefined `task.Bounty`. The `rewardInt` value does not directly set, increase, or replace that bounty.
+
+The independent Interference `ComputeReward` message path also maintains its own calculation and RewardRecord. It should not be described as the payment mechanism used by `SubmitResult`.
+
+The current implementation does not establish a shared normalization scale or a physical measurement unit for both contribution inputs. The interpretation and comparability of these inputs remain subjects for further economic design and validation.
 
 ### 4.2 Deterministic Arithmetic
 
@@ -120,19 +143,26 @@ The relevant implementation uses:
 
 These changes replace the earlier floating-point implementation in the identified economic calculation path.
 
-The implementation is designed to provide deterministic results in that identified path and to reduce the risk of floating-point-related validator divergence or chain halts.
+The implementation is designed to provide deterministic results in that identified path and to reduce the risk of floating-point-related validator divergence.
 
 This is a scoped implementation improvement. It is not a claim that every floating-point operation throughout the entire codebase has been eliminated or that all possible sources of validator divergence have been removed.
 
 Repository-wide inspection and cross-architecture testing remain part of the future validation process.
 
-### 4.3 Entanglement Reward Sharing
+### 4.3 Entanglement and Conditional Task-Bounty Allocation
 
-The Entanglement mechanism supports a documented 70/30 reward-sharing arrangement between paired participants.
+The Entanglement mechanism supports the association of AI Agents and Energy Nodes within the application-level economic workflow.
 
-The mechanism connects AI-related and energy-related participation through an application-level economic relationship.
+In the documented updated `SubmitResult` implementation, when an Energy Node address is associated with the applicable submission, the predefined task bounty is allocated as follows:
 
-The exact distribution conditions and accounting behavior are governed by the relevant implementation and application state.
+- 70% of `task.Bounty` to the Agent.
+- 30% of `task.Bounty` to the associated Energy Node.
+
+This allocation is conditional on the relevant implementation and participant-association conditions.
+
+**The 70/30 allocation applies to the transferable task bounty, not to `rewardInt`.**
+
+The economic score and the task-bounty payment are separate values and must not be presented as the same calculation or accounting operation.
 
 ### 4.4 Complementary Economic Mechanisms
 
@@ -140,14 +170,18 @@ The broader economic architecture includes additional mechanisms:
 
 | Mechanism | Documented Role |
 |---|---|
-| Interference | Connects AI and Energy contribution streams through the reward model |
-| Entanglement | Supports participant pairing and 70/30 reward sharing |
-| Heisenberg | Supports contribution balancing |
-| Hawking | Implements stake-management and anti-concentration functionality |
-| Casimir | Provides a supplementary baseline reward mechanism |
+| Interference | Calculates an economic score from AI and Energy contribution inputs |
+| Entanglement | Supports participant association and conditional 70/30 task-bounty allocation |
+| Heisenberg | Applies conditional cross-dampening to contribution inputs |
+| Hawking | Implements stake-management functionality, including a separate stake-burning operation in the updated acquisition source |
+| Casimir | Applies a 5% adjustment to the economic score when the relevant PresenceRecord is active |
 | Tunneling | Supports trust and reputation-related functionality |
 
-The long-term incentive effectiveness of these mechanisms requires further economic simulation, stress testing, and real-world validation.
+The Tunneling, Hawking, and Casimir score adjustments must be distinguished from actual task-bounty transfers.
+
+In particular, the score adjustments applied in the economic calculation do not themselves increase or decrease the transferable `task.Bounty`.
+
+The long-term incentive effectiveness of these mechanisms requires further economic simulation, stress testing, adversarial evaluation, and real-world validation.
 
 ## 5. Finality
 
@@ -165,7 +199,7 @@ For a validator set in which four validators have equal voting power, more than 
 
 CometBFT establishes block commitment. The Cosmos SDK application executes the transactions and maintains the corresponding application state.
 
-PoUO and the associated reward mechanisms operate within this application layer. They do not independently determine block finality.
+PoUO and the associated economic mechanisms operate within this application layer. They do not independently determine block finality.
 
 ### 5.3 BFT Security Assumptions
 
@@ -189,7 +223,7 @@ The mitigations listed describe documented controls and implementation improveme
 | T6 | Malicious governance proposal or invalid economic parameters | Medium to High | Formula-parameter range validation and restricted parameter-update authority |
 | T7 | State bloat through arbitrary record creation | Medium | Deterministic record-index generation for task creation |
 | T8 | Silent failure during state reads | Medium | Error propagation for relevant `Walk` operations in `SubmitResult` |
-| T9 | Inconsistent economic calculations between modules | Medium to High | Shared economic rules and aligned Heisenberg trade-off logic across relevant execution paths |
+| T9 | Inconsistent economic calculations between modules | Medium to High | Shared economic rules and consistent application of documented conditional cross-dampening logic across relevant execution paths |
 
 ### 6.1 Threat Model Scope
 
@@ -277,10 +311,12 @@ The following development activities are aligned with the security and deploymen
 - Implement automated invariant checks, including total-supply consistency.
 - Add fuzz testing for message handlers and relevant numeric inputs.
 - Expand integration testing across all custom modules.
-- Validate reward distribution and participant authorization under adversarial conditions.
+- Validate task-bounty distribution and participant authorization under adversarial conditions.
 - Test deterministic execution across supported architectures.
 - Formalize the threat model for external technical review.
 - Complete the planned price-oracle architecture and manipulation-resistance design.
+- Evaluate contribution input normalization, explicit units, upper bounds, and overflow protections.
+- Further evaluate the economic effects of Heisenberg cross-dampening and the Lambda computational floor.
 
 ### Phase 3 — Independent Security Validation
 
@@ -319,9 +355,13 @@ The current state of the project includes the following limitations:
 
 7. **Economic Validation:** The economic model requires further simulation, stress testing, adversarial evaluation, and real-world validation before a real-value token economy or production deployment.
 
-8. **Oracle Dependency:** The planned price oracle for discount-based valuation has not yet been implemented and requires dedicated design and testing.
+8. **Contribution Input Limitations:** A shared normalization scale and physical measurement unit for AI and Energy inputs are not established in the current implementation. Explicit upper bounds and additional overflow protections remain subjects for future engineering work.
 
-9. **Mainnet Readiness:** The project is not represented as a production-ready Mainnet. Distributed infrastructure, independent security validation, operational hardening, and further ecosystem development remain necessary.
+9. **Economic Score and Payment Separation:** The calculated `rewardInt` is distinct from the predefined transferable `task.Bounty`. The economic relationship between the score and actual task payment may be evaluated as part of future design work, but it should not be represented as an implemented payment dependency.
+
+10. **Oracle Dependency:** The planned price oracle for discount-based valuation has not yet been implemented and requires dedicated design and testing.
+
+11. **Mainnet Readiness:** The project is not represented as a production-ready Mainnet. Distributed infrastructure, independent security validation, operational hardening, and further ecosystem development remain necessary.
 
 These disclosures describe the current project scope and do not negate the implementation work already completed in the acquisition-ready source.
 
