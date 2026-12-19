@@ -1,33 +1,100 @@
 {
-  "project_name": "Posithron",
-  "ticker": "PSTN",
-  "total_supply": 200000000,
-  "distribution": {
-    "network_rewards_nodes": {
-      "percentage": 50,
-      "amount": 100000000,
-      "description": "Distributed linearly over 20 years to AI and Energy nodes"
-    },
-    "treasury_ecosystem": {
-      "percentage": 20,
-      "amount": 40000000,
-      "description": "Development, bug bounties, audits, and ecosystem growth"
-    },
-    "founding_team": {
-      "percentage": 20,
-      "amount": 40000000,
-      "description": "Core team and early contributors",
-      "vesting_schedule": "1 year cliff, 2 years linear monthly unlock"
-    },
-    "seed_investors_liquidity": {
-      "percentage": 10,
-      "amount": 20000000,
-      "description": "Early backers and DEX liquidity"
+  "schema_version": "1.1",
+  "project_name": "Posithron Protocol",
+  "document_status": "Proposed tokenomics design; not an active on-chain token configuration",
+  "prepared_on": "2026-12-18",
+  "token": {
+    "name": "Posithron",
+    "ticker": "PSTN",
+    "proposed_total_supply": 200000000,
+    "supply_unit": "PSTN",
+    "supply_cap_enforced_on_chain": false,
+    "status_note": "The 200,000,000 PSTN figure is a proposed tokenomics parameter. It is not evidence of an issued token, an active public-testnet denomination, or an enforced on-chain supply cap."
+  },
+  "network_status": {
+    "public_testnet_generation": "Earlier-generation public testnet",
+    "public_testnet_denomination": "stake",
+    "pstn_active_as_public_testnet_denomination": false,
+    "mainnet_status": "Not launched",
+    "note": "The public testnet uses stake. PSTN allocation figures below describe a proposed future token design, not balances or transfers currently available on the public testnet."
+  },
+  "proposed_distribution": {
+    "total_percentage": 100,
+    "allocations": {
+      "network_rewards_nodes": {
+        "percentage": 50,
+        "proposed_amount": 100000000,
+        "purpose": "Future incentives for eligible AI and Energy network participants",
+        "proposed_release_schedule": "Linear release over 20 years",
+        "status": "Proposed; no on-chain issuance or automatic distribution schedule is currently established"
+      },
+      "treasury_ecosystem": {
+        "percentage": 20,
+        "proposed_amount": 40000000,
+        "purpose": "Protocol development, ecosystem growth, independent audits, security programs, and related initiatives",
+        "status": "Proposed allocation; no on-chain treasury allocation or spending process is established by this file"
+      },
+      "founding_team": {
+        "percentage": 20,
+        "proposed_amount": 40000000,
+        "purpose": "Founding team and early contributors",
+        "proposed_vesting": {
+          "cliff_months": 12,
+          "linear_unlock_months_after_cliff": 24,
+          "unlock_frequency": "Monthly",
+          "total_vesting_period_months": 36
+        },
+        "status": "Proposed; vesting is not enforced by an active on-chain contract or module"
+      },
+      "seed_investors_liquidity": {
+        "percentage": 10,
+        "proposed_amount": 20000000,
+        "purpose": "Potential early backers and future liquidity provision",
+        "proposed_vesting": null,
+        "status": "Proposed; detailed lockup, vesting, and liquidity deployment terms remain to be defined"
+      }
     }
   },
-  "deflationary_mechanisms": {
+  "proposed_fee_and_burn_policy": {
     "transaction_fee_burn_percentage": 50,
-    "description": "50% of network gas fees are burned to reduce supply over time",
-    "hawking_evaporation": "Stake from oversized nodes (>50M) is permanently burned via BurnCoins"
-  }
+    "description": "The proposal is to burn 50% of eligible network transaction fees, subject to a final fee, governance, and implementation design.",
+    "status": "Proposed only; not an active PSTN fee-burn policy on the public testnet",
+    "implementation_note": "The public testnet currently uses stake and this JSON does not establish that any PSTN gas-fee collection, burn, or supply-reduction process is operating."
+  },
+  "related_code_level_functionality": {
+    "hawking_evaporate_stake": {
+      "status": "Separate functionality present in the reviewed updated acquisition source",
+      "description": "The updated acquisition source contains an EvaporateStake path that calls BurnCoins for a stake amount. This is distinct from the proposed PSTN transaction-fee burn policy and from the proposed token allocation schedule.",
+      "limitations": [
+        "This code path does not by itself establish that PSTN is issued or active on the public testnet.",
+        "It does not establish an automatic PSTN burn policy.",
+        "A specific oversized-node threshold, including a 50,000,000 PSTN threshold, must not be inferred from this file without separate source verification.",
+        "The earlier-generation public testnet should not be assumed to run this updated-source behavior."
+      ]
+    },
+    "application_level_bounty_sharing": {
+      "status": "Implemented in the reviewed updated acquisition source; separately demonstrated on the earlier public testnet according to the technical review",
+      "rule": "When an Energy Node is associated with a submission, the task bounty is allocated 70% to the Agent and 30% to the Energy Node.",
+      "scope_note": "This is a conditional split of a task bounty. It is not the 50/20/20/10 proposed PSTN supply allocation and does not establish token issuance, vesting, or emissions."
+    }
+  },
+  "implementation_status": {
+    "on_chain_supply_cap": "Not established",
+    "automatic_allocation_distribution": "Not established",
+    "team_vesting_enforcement": "Not established",
+    "seed_investor_vesting_enforcement": "Not established",
+    "pstn_transaction_fee_burn": "Not established",
+    "pstn_mainnet_issuance": "Not established",
+    "independent_tokenomics_audit": "Not stated or evidenced by this file"
+  },
+  "items_requiring_final_design": [
+    "Token issuance and genesis distribution mechanism",
+    "Mint authority, supply-cap enforcement, and any upgrade or governance controls",
+    "Final denomination and integration with the live chain configuration",
+    "Detailed release and vesting schedules for every allocation",
+    "Treasury custody, governance, and spending controls",
+    "Fee policy, burn calculation, and accounting rules",
+    "Whether and how the separate stake-evaporation functionality relates to any future PSTN token design",
+    "Independent review of the proposed tokenomics and its economic assumptions"
+  ]
 }
