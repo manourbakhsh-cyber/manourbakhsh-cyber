@@ -11,58 +11,54 @@
 ![Posithron Live Dashboard](dashboard-live.png)
 
 ### Beyond Energy-Wasting Proof-of-Work
-  **Where Intelligence Meets Energy**
-
-
----
-
-## Connecting Useful AI Computation with Renewable Energy
-
-Posithron is a modular Layer-1 blockchain project built on **Cosmos SDK v0.55** and powered by **CometBFT Byzantine Fault Tolerant (BFT) consensus**.
-
-Its vision is to connect useful artificial intelligence computation with renewable energy participation through a programmable, application-level economic framework.
-
-Rather than treating computation and energy as isolated resources, Posithron explores a model in which both contribution streams can participate in a shared economic architecture.
-
-The **Pioneering Live Testnet** has produced more than **502,000 blocks** and represents an earlier generation of the project. Separately, the updated acquisition source has demonstrated block production, block finalization, and application state commitment in a controlled development environment.
+**A Layer-1 Blockchain Connecting Renewable Energy Contributions with Useful AI Computation**
 
 ---
 
-## 1. Project Overview
+Posithron is a Layer-1 blockchain project built on **Cosmos SDK v0.55** and powered by **CometBFT BFT consensus**.
 
-Posithron brings together three principal concepts:
+Its vision is to explore an application-level economic model connecting renewable energy contributions with useful AI computation.
+
+Rather than treating energy and computation as isolated resources, Posithron explores a framework in which both can participate in a shared, programmable economic architecture.
+
+The project's quantum-inspired terminology refers to its mathematical and economic design concepts. It does not imply quantum-computing hardware or quantum-secured blockchain consensus.
+
+The **Pioneering Live Testnet** remains online and continues to produce blocks. It has produced more than **502,000 blocks** and represents the project's pioneering software generation.
+
+Separately, the updated acquisition source has demonstrated block production, block finalization, and application state commitment in a controlled development environment.
+
+---
+
+## 🌌 1. Project Overview
+
+Posithron is a Cosmos SDK-based Layer-1 blockchain project designed to connect two increasingly important resources: artificial intelligence computation and renewable energy production.
+
+Its central concept is to bring useful AI workloads and renewable energy contributions into a shared, programmable economic framework.
+
+The project combines:
 
 - **AI Utility:** Recording and evaluating AI-related computational work.
-- **Renewable Energy:** Representing energy contributions through on-chain application records.
-- **Interference-Based Economics:** Connecting AI-related and energy-related contribution values through a mathematical economic model.
+- **Renewable Energy:** Representing energy-related contributions through on-chain records.
+- **Interference-Based Economics:** Connecting AI-related and energy-related input streams through a mathematical economic-score model.
+- **Modular Architecture:** Providing dedicated application modules for task workflows, economic calculations, and supporting protocol functionality.
 
-The project's economic framework is called **Proof of Useful Observation (PoUO)**.
-
-PoUO is an application-level economic concept. It does not replace CometBFT or independently determine blockchain consensus.
-
-Posithron's quantum-inspired terminology describes mathematical and economic design concepts. It does not imply quantum-computing hardware or quantum-secured blockchain consensus.
+The project's Proof of Useful Observation (PoUO) is an application-level economic framework. It does not replace CometBFT or independently determine blockchain consensus.
 
 ---
 
-## 2. Blockchain Architecture
+## ⚙️ 2. Blockchain Architecture: CometBFT + Economic Layer
 
-Posithron combines three architectural layers:
+Posithron uses **Cosmos SDK v0.55** and **CometBFT Byzantine Fault Tolerant (BFT) consensus**.
 
-| Component | Responsibility |
-|---|---|
-| CometBFT | Block proposal, validator coordination, consensus, and block finality |
-| Cosmos SDK Application | Transaction processing, module execution, and application-state management |
-| Posithron Economic Layer | Contribution evaluation, economic-score calculation, and application-level payment logic |
+These components serve different responsibilities:
 
-This separation is fundamental to the design: **CometBFT handles blockchain consensus; Posithron's application modules handle project-specific economic operations.**
+- **CometBFT:** Block proposal, validator coordination, consensus, and block finality.
+- **Cosmos SDK Application:** Transaction processing, module execution, and application-state management.
+- **Posithron Economic Layer:** Contribution evaluation, economic-score calculation, and application-level economic interactions.
 
-For the detailed system structure, see [ARCHITECTURE.md](ARCHITECTURE.md).
+### Interference-Based Economic Model
 
----
-
-## 3. Interference-Based Economic Model
-
-The project's conceptual economic expression is:
+The documented economic expression is:
 
 \[
 R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
@@ -70,174 +66,163 @@ R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
 
 Where:
 
-| Symbol | Meaning |
-|---|---|
-| \(A\) | AI-related contribution input |
-| \(B\) | Renewable-energy-related contribution input |
-| \(\alpha\) | AI contribution weighting parameter |
-| \(\beta\) | Energy contribution weighting parameter |
-| \(\gamma\) | Interference coefficient |
-| \(\phi\) | Phase parameter used in the interaction term |
-| \(R\) | Calculated economic score |
+- **A:** AI-related contribution input, supplied through `AiQuality`.
+- **B:** Energy-related input, derived from the submitting creator's Energy Records.
+- **α and β:** Weighting parameters for the two contribution streams.
+- **γ:** Interaction-term parameter.
+- **φ:** Phase input used in the cosine term.
 
-In the updated `SubmitResult` implementation, the effective contribution values are processed before the base and interference components are calculated.
+The expression describes the economic-score calculation. In the updated acquisition source, the resulting `rewardInt` is a scaled and truncated integer score, with applicable score adjustments.
 
-The documented sequence is:
+The current implementation does not establish a shared normalization standard or a defined physical unit for the energy input values. The model requires further calibration, simulation, and validation.
 
-1. **Heisenberg Cross-Dampening:** Conditional reductions are applied to effective contribution values based on the configured threshold rules.
-2. **Lambda Floor:** A minimum effective-energy value is applied.
-3. **Phase Derivation:** A deterministic hash-based phase input is derived from task and block-related data.
-4. **Economic Score Calculation:** The base and interference components are calculated using the resulting effective values.
-5. **Score Adjustments:** The applicable Tunneling, Hawking, and conditional Casimir adjustments are applied.
+### Economic Score vs. Actual Task Payment
 
-The updated acquisition source uses `cosmossdk.io/math.LegacyDec`, `ApproxSqrt()` with error handling, and a custom `deterministicCos()` implementation based on a five-term Taylor-series approximation in the identified economic calculation path.
+The updated `SubmitResult` execution path separates the calculated economic score from the actual task payment:
 
-Further cross-architecture testing remains part of the security roadmap.
+- **`rewardInt`** is an economic score recorded in the execution event. It is not itself the amount transferred to an Agent or Energy Node.
+- **`task.Bounty`** is the predefined task bounty used by the actual payment operation.
 
-### Economic Score Is Not the Task Payment
+The `SubmitResult` payment operation does not transfer `rewardInt`.
 
-An important distinction in the current implementation is the separation between `rewardInt` and `task.Bounty`.
+When an Energy Node is associated with a submission, the applicable `task.Bounty` is conditionally distributed:
 
-| Value | Meaning |
-|---|---|
-| `rewardInt` | Calculated economic score recorded by the application |
-| `task.Bounty` | Predefined task payment amount used by the bank-transfer operations |
+- **70%** to the Agent.
+- **30%** to the associated Energy Node.
 
-The economic calculation produces `rewardInt`. The actual payment operation uses the task's predefined `task.Bounty`; it does not transfer `rewardInt`.
+This distribution applies to the actual task bounty, not to the calculated economic score.
 
-The independent `Interference.ComputeReward` path also maintains its own reward-calculation information and should not be confused with the `SubmitResult` task-payment workflow.
-
-### Current Economic Input Limitations
-
-The current implementation does not establish a shared normalization scale between AI quality and energy records.
-
-It also does not enforce an upper limit of 100 for `AiQuality`, or define a physical measurement unit for `EnergyRecord.Amount`.
-
-Accordingly, on-chain energy records should not be interpreted as independent verification of physical energy production.
-
-These limitations are documented and remain subjects for future economic and technical development.
+The Interference module also includes a separate reward-calculation path. That path is independent of the `SubmitResult` payment operation and does not determine the transfer of `task.Bounty`.
 
 ---
 
-## 4. Economic Mechanisms
+## 🔀 3. Economic Model and Reward Mechanisms
 
-Posithron's economic architecture includes several complementary mechanisms.
+The updated economic architecture includes several interconnected mechanisms:
 
-### Entanglement — Conditional 70/30 Allocation
+- **Interference:** An economic-score calculation connecting AI-related and energy-related contribution inputs.
+- **Entanglement:** Supports the association of AI and Energy participants. When an Energy Node is associated with a submission, the implemented 70/30 distribution applies to the predefined `task.Bounty`.
+- **Heisenberg:** Conditional cross-dampening between AI-related and energy-related inputs. It is not a mathematical guarantee that the two inputs become balanced.
+- **Lambda:** An energy-side computational floor. It can produce a positive effective energy value even when no Energy Records are submitted; it is not proof of physical energy production.
+- **Tunneling:** Applies a +10% adjustment to the economic score in the updated `SubmitResult` execution path.
+- **Hawking:** Applies a -5% adjustment to the economic score in the updated `SubmitResult` execution path. Its separate `EvaporateStake` operation burns stake and is distinct from this score adjustment.
+- **Casimir:** Applies a conditional +5% adjustment to the economic score when an active PresenceRecord is found for the submitting creator.
 
-When the applicable Energy Node association condition is satisfied in the updated `SubmitResult` payment path, the predefined task bounty is allocated as follows:
+### Scope of Economic Adjustments
 
-- **70% of `task.Bounty` to the AI Agent.**
-- **30% of `task.Bounty` to the associated Energy Node.**
+Tunneling, Hawking, and Casimir adjustments affect the economic-score path. They do not directly increase or decrease the predefined `task.Bounty` payment.
 
-**The 70/30 allocation applies to the transferable task bounty, not to `rewardInt`.**
+The 70/30 allocation applies to the actual task bounty, not to `rewardInt`.
 
-### Heisenberg — Conditional Cross-Dampening
-
-Heisenberg applies conditional reductions to effective AI-related or energy-related contribution values before the economic score is calculated.
-
-It is a cross-dampening mechanism. It should not be interpreted as a mathematical guarantee that the two contribution streams will become balanced or equal.
-
-### Tunneling — Trust-Related Score Adjustment
-
-The updated result-processing path applies a 10% adjustment to the economic score under the documented Tunneling logic.
-
-### Hawking — Score Adjustment and Stake Management
-
-The updated result-processing path applies a 5% reduction to the economic score.
-
-Hawking also includes separate stake-management functionality in the updated acquisition source. Its stake-burning operation is distinct from the economic-score adjustment.
-
-### Casimir — Conditional 5% Score Adjustment
-
-When the relevant `PresenceRecord` is in the `active` state, the updated result-processing path applies a 5% adjustment to the economic score.
-
-Casimir is not a baseline payment, an independent token distribution, or a mechanism that measures network recession.
-
-**These economic-score adjustments do not themselves increase or decrease the transferable `task.Bounty`.**
-
-For the full execution sequence and implementation details, see [ARCHITECTURE.md](ARCHITECTURE.md) and [CONSENSUS_SPEC.md](CONSENSUS_SPEC.md).
+These mechanisms form part of the project's broader economic design. Their long-term incentive effects and real-world performance require further simulation, stress testing, and validation.
 
 ---
 
-## 5. Modular Architecture
+## 🏗️ 4. Modular Architecture
 
-Posithron uses a modular Cosmos SDK application structure with eleven custom modules.
+Posithron is structured as a modular Cosmos SDK blockchain, with dedicated modules for its core functionality.
 
-| Module | Package | Primary Responsibility |
-|---|---|---|
-| Cognition | `x/cognition` | AI task management, result submission, and bounty workflows |
-| GreenEnergy | `x/greenenergy` | Renewable energy contribution records |
-| Interference | `x/interference` | Interference-related economic calculations |
-| Entanglement | `x/entanglement` | Participant association and conditional reward allocation |
-| Posithron | `x/posithron` | Foundational project-specific functionality and parameters |
-| Hawking | `x/hawking` | Stake-management mechanisms |
-| Heisenberg | `x/heisenberg` | Conditional contribution cross-dampening |
-| Casimir | `x/casimir` | Conditional economic-score adjustment |
-| Tunneling | `x/tunneling` | Trust and reputation-related functionality |
-| QRNG | `x/qrng` | Quantum-inspired hash-based functionality |
-| AIWork | `x/aiwork` | Legacy AI computation functionality |
+### Core Modules
 
-**Module status:** `AIWork` is the only module currently classified as Legacy. `Cognition` and `Entanglement` are active core modules.
+**1. Cognition (`x/cognition`)**
 
-The planned deprecation or neutralization of `AIWork` is documented in the development roadmap.
+Manages AI-related tasks, result submission, and bounty workflows.
+
+**2. GreenEnergy (`x/greenenergy`)**
+
+Provides the on-chain structure for energy-related contribution records.
+
+**3. Interference (`x/interference`)**
+
+Implements a separate economic reward-calculation path. This path is independent of the `SubmitResult` payment operation.
+
+**4. Entanglement (`x/entanglement`)**
+
+Supports pairing AI and Energy participants within the economic architecture. When an Energy Node is associated with a submission, the implemented 70/30 distribution applies to the predefined `task.Bounty`: 70% to the Agent and 30% to the Energy Node.
+
+**5. Posithron (`x/posithron`)**
+
+Provides foundational chain functionality and project-specific parameters.
+
+### Network and Economic Modules
+
+**6. Hawking (`x/hawking`)**
+
+Implements stake-management functionality. In the updated `SubmitResult` economic path, it also applies a -5% adjustment to `rewardInt`. Its separate `EvaporateStake` operation burns stake through the bank module.
+
+**7. Heisenberg (`x/heisenberg`)**
+
+Implements conditional cross-dampening between AI-related and energy-related inputs in the updated economic calculation path. It is not a mathematical guarantee of balanced inputs.
+
+**8. Casimir (`x/casimir`)**
+
+Applies a conditional +5% adjustment to the economic score when an active PresenceRecord is found for the submitting creator in the updated `SubmitResult` path. It is not a baseline task-payout mechanism.
+
+**9. Tunneling (`x/tunneling`)**
+
+Applies a +10% adjustment to the economic score in the updated `SubmitResult` path.
+
+### Randomness and Participation
+
+**10. QRNG (`x/qrng`)**
+
+Provides hash-based, quantum-inspired functionality. It should not be interpreted as a hardware quantum random number generator or a standard Verifiable Random Function (VRF).
+
+**11. AIWork (`x/aiwork`)**
+
+A Legacy module retained in the codebase. Its planned deprecation or neutralization is documented in the development roadmap.
+
+**Important:** `AIWork` is the only module currently classified as Legacy. `Cognition` and `Entanglement` are active modules.
+
+For the detailed module organization and transaction execution flow, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
-## 6. Randomness and Deterministic Execution
+## 🔐 5. Randomness and Deterministic Execution
 
-The updated acquisition source documents a deterministic hash-based phase derivation using task and block-related inputs:
+The updated acquisition source documents a deterministic hash-based phase derivation using:
 
 ```text
-Task ID
-   +
-Block AppHash
-   +
-Block Height
-   |
-   v
-SHA-256 Hash
-   |
-   v
-Bounded Phase Input
-   |
-   v
-deterministicCos()
+SHA256(TaskID + AppHash + BlockHeight)
 ```
 
-This is **Deterministic Hash-Based Derivation**, not a standard Verifiable Random Function (VRF) or an independent random beacon.
+This operation derives a deterministic hash value from the specified inputs.
 
-The documented phase derivation does not use renewable-energy production timestamps or solar-generation peaks.
+It should be understood as **Deterministic Hash-Based Derivation**, not as a standard Verifiable Random Function (VRF).
 
-Similarly, the `QRNG` module's name reflects the project's quantum-inspired terminology. It does not indicate the presence of a physical quantum random number generator or dedicated quantum hardware.
+The current documented implementation does not establish a cryptographic VRF proof or guarantee unbiased, unpredictable, or manipulation-resistant randomness.
+
+Similarly, the `QRNG` module uses blockchain-related hash inputs. Its name reflects the project's quantum-inspired terminology and does not indicate the presence of dedicated quantum hardware.
 
 ### Deterministic Economic Arithmetic
 
 The updated acquisition source includes improvements in the identified economic calculation path through:
 
 - `cosmossdk.io/math.LegacyDec`
-- `ApproxSqrt()` with error handling
-- A custom `deterministicCos()` implementation based on a five-term Taylor-series approximation
+- `ApproxSqrt()` with error handling.
+- A custom `deterministicCos()` implementation based on a five-term Taylor-series approximation.
 
-These improvements are intended to reduce the risk of floating-point-related validator divergence in the relevant calculation path.
+These improvements are designed to reduce the risk of floating-point-related validator divergence in the relevant calculation path.
 
-They should not be interpreted as a claim that every floating-point operation throughout the entire codebase has been eliminated. Further repository-wide verification and cross-architecture testing remain necessary.
+They should not be interpreted as a claim that every floating-point operation throughout the entire codebase has been eliminated.
+
+Further repository-wide verification and cross-architecture testing remain part of the security roadmap.
 
 ---
 
-## 7. Testnet History and Updated Development Status
+## 🧪 6. Testnet History and Updated Development Status
 
 Posithron has an earlier public testnet history and a separately maintained updated acquisition source.
 
 ### Earlier Public Testnet
 
-The Pioneering Public Testnet has produced more than **502,000 blocks**.
+The Pioneering Live Testnet has produced more than **502,000 blocks**.
 
-This historical operational record belongs to an earlier software generation.
+This historical operational record belongs to an earlier software generation of the project.
 
 Its deployment consisted of four validator processes running on a single server. It should not be interpreted as a geographically distributed validator network or as evidence of production-level decentralization.
 
-The public testnet and its historical dashboard should not be treated as independent validation of every improvement in the updated acquisition source.
+![Pioneering Live Testnet Dashboard](dashboard-live.png)
 
 ### Updated Acquisition Source
 
@@ -247,13 +232,19 @@ The updated acquisition source has separately been executed in a controlled deve
 - Block finalization.
 - Application state commitment.
 
-The updated source has not been deployed as a replacement for the publicly accessible testnet.
+The updated source has intentionally not been deployed to the publicly accessible testnet server.
 
-The public testnet remains on the earlier software generation. This separation is a deliberate security and confidentiality decision; it does not indicate that the updated source is unbuilt or unexecuted.
+The public testnet remains on the earlier software version. This separation is a deliberate security and confidentiality decision; it does not indicate that the updated source is unbuilt or unexecuted.
+
+The historical testnet performance should not be treated as independent validation of the updated acquisition source.
+
+The earlier public testnet has documented transaction-level demonstrations involving Create Task, Record Energy, Entangle Nodes, and Submit Result. These demonstrations belong to the earlier public testnet generation and should not be interpreted as full end-to-end transaction validation of the updated acquisition source.
+
+For the public testnet instructions and available transaction evidence, see [TESTNET_GUIDE.md](TESTNET_GUIDE.md).
 
 ---
 
-## 8. Security Status and Development Roadmap
+## 🛡️ 7. Security Status and Development Roadmap
 
 Security and deterministic execution are important design priorities for Posithron.
 
@@ -272,15 +263,18 @@ The updated acquisition source includes internal engineering improvements docume
 ### Security Disclosures
 
 - The updated source has demonstrated execution in a controlled development environment.
-- The historical public testnet is based on an earlier software version.
+- The historical public testnet is based on an earlier software generation.
 - The updated acquisition source has not been deployed to the public testnet.
-- The earlier public testnet infrastructure used four validator processes on a single server.
+- The earlier public testnet infrastructure used four processes on a single server.
 - No independent third-party security audit has been completed.
-- No formal public bug bounty program has been established.
+- No active public Bug Bounty program is claimed.
 - The project is not represented as production-ready Mainnet software.
 - Further economic simulation, adversarial testing, and cross-architecture validation remain necessary.
+- Privacy technologies such as ZKP, ZKML, and TEE are not represented as implemented features.
+- The current implementation does not establish a shared normalization standard or a defined physical unit for the energy input values.
+- Further review of input limits and overflow safeguards remains necessary.
 
-### Future Development Work
+### Future Security and Development Work
 
 The documented roadmap includes:
 
@@ -297,51 +291,44 @@ For the detailed threat model, implemented protections, known limitations, and d
 
 ---
 
-## 9. Tokenomics and Simulation Materials
+## 💼 8. Project Acquisition
 
-The repository includes:
+**Posithron Protocol is available for strategic acquisition.**
 
-- [tokenomics.json](tokenomics.json) — Proposed tokenomics design.
-- [simulation_v0.3.py](simulation_v0.3.py) — Economic simulation material.
+This is an opportunity to acquire an existing blockchain architecture, source-code asset, economic design, and technical documentation rather than begin the development process from zero.
 
-The tokenomics file represents a proposed design. Its proposed supply, allocation, and vesting structure should not be interpreted as an already activated on-chain token supply cap, distribution system, or vesting mechanism.
+The project is intended as a strategic foundation for a blockchain, AI infrastructure, renewable-energy, or Web3 development team seeking to evaluate, integrate, and further develop the concept.
 
-These materials are provided as part of the project's development and evaluation resources.
+### Current Asking Price
 
----
-
-## 10. Project Acquisition
-
-**Posithron Protocol is available for acquisition.**
-
-The project represents an opportunity to acquire an existing blockchain architecture, source-code asset, economic design, and technical documentation rather than begin the development process from zero.
-
-It is intended as a strategic foundation for a blockchain, AI infrastructure, renewable-energy, or Web3 development team seeking to evaluate, integrate, and further develop the concept.
+**USD 80,000 — Firm Asking Price (No OBO).**
 
 ### Acquisition Materials
 
-Subject to the agreed transaction and due-diligence process, the acquisition package includes:
+Subject to the agreed transaction and due-diligence process, the acquisition package may include:
 
 - Project source code.
-- Relevant repositories and development history.
+- Relevant repositories and available development history.
 - Modular blockchain architecture.
 - Technical specifications and project documentation.
-- Economic model and tokenomics materials.
-- Testnet and deployment documentation.
+- Economic model and proposed tokenomics materials.
+- Testnet and development documentation.
 - Project brand and visual assets.
 - Technical handover support as agreed.
 
-The project is offered in its current development state, with implemented components, documented limitations, and a defined technical roadmap.
+The project is offered in its current development state, with its implemented components, documented limitations, and future development roadmap.
 
 It is not represented as an independently audited, production-ready turnkey Mainnet system.
 
-For acquisition details and indicative pricing, see:
+For acquisition details, see:
 
-**[SALES_SUMMARY.md — Sales Summary and Indicative Valuation](SALES_SUMMARY.md)**
+👉 [SALES_SUMMARY.md — Sales Summary and Asking Price](SALES_SUMMARY.md)
+
+👉 [TERM SHEET.md — Preliminary Acquisition Terms](<TERM SHEET.md>)
 
 ---
 
-## 11. Project Documentation
+## 📚 9. Project Documentation
 
 | Document | Description |
 |---|---|
@@ -349,11 +336,10 @@ For acquisition details and indicative pricing, see:
 | [Architecture](ARCHITECTURE.md) | Modular architecture, system layers, and application execution |
 | [Consensus Specification](CONSENSUS_SPEC.md) | CometBFT consensus, determinism, and reward execution |
 | [Security Roadmap](SECURITY_ROADMAP.md) | Security architecture, threat model, limitations, and roadmap |
-| [Testnet Guide](TESTNET_GUIDE.md) | Earlier public testnet documentation |
-| [Sales Summary](SALES_SUMMARY.md) | Acquisition overview and indicative valuation |
-| [Pitch Deck](PITCH_DECK.md) | Project presentation |
-| [Tokenomics](tokenomics.json) | Proposed tokenomics design |
-| [Economic Simulation](simulation_v0.3.py) | Simulation material |
+| [Testnet Guide](TESTNET_GUIDE.md) | Earlier public testnet documentation and transaction instructions |
+| [Sales Summary](SALES_SUMMARY.md) | Acquisition overview and asking price |
+| [Pitch Deck](PITCH_DECK.md) | Project presentation for potential acquirers |
+| [Term Sheet](<TERM SHEET.md>) | Preliminary strategic asset acquisition terms |
 
 ---
 
