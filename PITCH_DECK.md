@@ -10,7 +10,6 @@ Built on **Cosmos SDK v0.55** and powered by **CometBFT BFT consensus**.
 ---
 
 # Slide 2 — The Opportunity
-
 ## Energy and Computation: Two Interconnected Resources
 
 The growth of AI-related computation increases the importance of reliable computing infrastructure and its energy requirements.
@@ -19,11 +18,11 @@ At the same time, renewable energy generation introduces opportunities and chall
 
 These two fields are often developed as separate economic systems.
 
-**The opportunity:** Explore an economic framework that brings energy-related contributions and useful computation into a shared application-level reward architecture.
+**The opportunity:** Explore an economic framework that brings energy-related contributions and useful computation into a shared application-level economic architecture.
 
 Posithron is designed around this intersection.
 
-### The underlying opportunity
+### The Underlying Opportunity
 
 - Connect energy-related contributions with AI-related computational activity.
 - Develop an economic framework that can recognize different forms of useful contribution.
@@ -34,14 +33,13 @@ Posithron is designed around this intersection.
 ---
 
 # Slide 3 — The Posithron Approach
-
 ## A Blockchain Foundation with an Integrated Economic Vision
 
 Posithron introduces **Proof of Useful Observation (PoUO)** as an application-level economic model built on a Cosmos SDK-based Layer-1 blockchain.
 
-Its design explores how renewable energy contributions and AI-related computational activity can participate in a shared reward framework.
+Its design explores how renewable energy contributions and AI-related computational activity can participate in a shared economic framework.
 
-### Three complementary components
+### Three Complementary Components
 
 **1. Blockchain Infrastructure**
 
@@ -49,13 +47,13 @@ A Layer-1 foundation built with Cosmos SDK v0.55 and CometBFT BFT consensus.
 
 **2. Application-Level Economic Model**
 
-Interference-based reward calculations designed to evaluate energy-related and AI-related contribution inputs.
+Interference-based economic score calculations designed to evaluate energy-related and AI-related contribution inputs.
 
 **3. Modular Application Architecture**
 
 Specialized modules for economic calculations, task workflows, energy-related records, and supporting protocol functionality.
 
-### Important distinction
+### Important Distinction
 
 PoUO does not replace CometBFT consensus. CometBFT remains responsible for blockchain consensus and block finalization, while Posithron's economic model operates at the application layer.
 
@@ -64,8 +62,7 @@ The project provides an existing technical foundation for further development an
 ---
 
 # Slide 4 — How It Works
-
-## From Blockchain Consensus to Economic Reward Distribution
+## From Blockchain Consensus to Economic Calculation and Task Payment
 
 Posithron combines the established CometBFT consensus engine with application-specific economic logic.
 
@@ -89,36 +86,41 @@ Task workflows, energy-related records, economic calculations, and supporting fu
 
 ↓
 
-**Economic Calculation**
+**Economic Score Calculation**
 
-Evaluation of applicable contribution inputs and reward parameters.
+Evaluation of applicable contribution inputs and economic parameters.
 
 ↓
 
-**Conditional Reward Distribution**
+**Conditional Task Bounty Distribution**
 
-Allocation of rewards according to the protocol's execution and economic rules.
+Transfer of the task's predefined bounty according to the applicable execution conditions.
 
-### Simplified Submission Workflow
+### Simplified SubmitResult Workflow
 
 1. Task retrieval.
-2. Authorization and signer checks.
+2. Authorization, signer, and task-assignment checks.
 3. Input validation.
-4. Relevant energy and state-record processing.
-5. Economic calculation.
-6. Heisenberg trade-off logic.
-7. Entanglement reward allocation, where applicable.
-8. Bank transfer and state updates.
+4. Retrieval and aggregation of relevant energy records and application state.
+5. Heisenberg conditional cross-dampening.
+6. Lambda energy-side computational floor.
+7. Deterministic phase derivation.
+8. Base and interference economic-score calculation.
+9. Application of relevant score adjustments: Tunneling, Hawking, and conditional Casimir.
+10. Transfer of the predefined `task.Bounty`, with conditional 70/30 allocation when an Energy Node is associated.
 
-This is a high-level representation of the documented execution flow. Individual operations remain subject to their specific authorization, validation, and state conditions.
+### Economic Score vs. Actual Payment
+
+The calculated `rewardInt` is an economic score. It is not the transferable task payment.
+
+The actual payment operation uses the task's predefined `task.Bounty`. When an Energy Node is associated with the relevant submission, the applicable bounty is distributed between the Agent and the Energy Node under the implemented 70/30 conditions.
 
 **CometBFT provides consensus; Posithron provides the application-level economic framework.**
 
 ---
 
 # Slide 5 — The Economic Model
-
-## Interference Rewards
+## Interference-Based Economic Score and Conditional Task Payment
 
 Posithron explores an economic calculation that combines two contribution dimensions through weighted terms and an interaction component.
 
@@ -130,13 +132,23 @@ R = (\alpha A + \beta B) + \gamma \cdot 2\sqrt{AB}\cos(\phi)
 
 Where:
 
-- **A:** AI-related contribution input.
-- **B:** Renewable-energy-related contribution input.
+- **A:** AI-related contribution input, supplied through `AiQuality`.
+- **B:** Energy-related contribution input, derived from the submitting creator's Energy Records.
 - **α and β:** Weighting parameters.
 - **γ:** Interaction-term parameter.
 - **φ:** Phase input used in the cosine term.
 
-The expression provides the mathematical foundation for the documented Interference Reward Model.
+The expression describes the underlying economic-score calculation. In the updated acquisition source, `rewardInt` is a scaled and truncated integer representation of the calculated score, with applicable score adjustments.
+
+### Calculation Sequence
+
+The updated `SubmitResult` execution path applies the relevant operations in the following order:
+
+1. Heisenberg conditional cross-dampening.
+2. Lambda energy-side computational floor.
+3. Deterministic phase derivation.
+4. Base and interference score calculation.
+5. Applicable Tunneling, Hawking, and Casimir score adjustments.
 
 ### Deterministic Phase Derivation
 
@@ -146,25 +158,43 @@ In the current acquisition source, the phase input is deterministically derived 
 - Block AppHash.
 - Block height.
 
-It is used in the cosine component of the reward calculation.
+These values are combined through a SHA-256 hash-based derivation and used in the cosine component of the economic calculation.
 
 **Important implementation distinction:** The current phase derivation does not use energy-production timestamps, grid conditions, or actual peak-generation alignment. It should therefore not be interpreted as a real-time measure of synchronization between AI workloads and renewable energy production.
 
-### Entanglement: 70/30 Reward Sharing
+This hash-based method is not represented as a standard Verifiable Random Function (VRF) or a hardware-based quantum random number generator.
 
-The implementation includes a conditional reward-sharing mechanism between paired participants.
+### Economic Score and Actual Payment Are Separate
+
+- **`rewardInt`** is an economic score recorded in the updated `SubmitResult` execution path.
+- **`task.Bounty`** is the predefined bounty assigned to the task and is the amount used by the actual payment operation.
+
+The `SubmitResult` payment operation does not transfer `rewardInt`.
+
+The Interference module also has a separate reward-calculation path. That path is independent of the `SubmitResult` payment operation and does not determine the transfer of `task.Bounty`.
+
+### Entanglement: Conditional 70/30 Task Bounty Distribution
 
 When an Energy Node is associated with a submission:
 
-- **70%** of the applicable reward is allocated to the Agent.
-- **30%** is allocated to the associated Energy Node.
+- **70% of the applicable `task.Bounty`** is allocated to the Agent.
+- **30% of the applicable `task.Bounty`** is allocated to the associated Energy Node.
 
-This allocation follows the implementation conditions in the acquisition source. It is not an unconditional split applied to every reward transaction.
+This distribution applies to the actual task bounty, not to the calculated `rewardInt` economic score. It is conditional on the Energy Node association and the relevant execution conditions.
+
+### Economic Score Adjustments
+
+The updated economic calculation includes:
+
+- **Tunneling:** +10% adjustment to the economic score.
+- **Hawking:** -5% adjustment to the economic score.
+- **Casimir:** Conditional +5% adjustment when an active PresenceRecord is found for the submitting creator.
+
+These adjustments apply to the economic score path. They do not directly increase or decrease the predefined `task.Bounty` payment.
 
 ---
 
 # Slide 6 — Technology, Modules & Proposed Tokenomics
-
 ## An Existing Modular Blockchain Codebase
 
 The Posithron codebase documents 11 application modules:
@@ -178,9 +208,22 @@ The Posithron codebase documents 11 application modules:
 
 `AIWork` is identified as the Legacy module. `Cognition` and `Entanglement` are active core modules.
 
-The project codebase has successfully passed a Go build (`go build ./...`) in the reviewed development environment.
+The updated acquisition source has successfully passed a Go build (`go build ./...`) in the reviewed development environment.
 
-The modules are integrated into the application wiring and compile together. Full end-to-end transaction testing across task submission, energy records, reward calculation, and bank transfers remains part of the planned validation process.
+### Transaction Testing Across Two Development Generations
+
+The earlier public testnet generation has documented transaction-level demonstrations involving:
+
+- Create Task.
+- Record Energy.
+- Entangle Nodes.
+- Submit Result.
+
+The earlier public testnet also demonstrated the conditional 70/30 task-bounty distribution.
+
+These transaction tests belong to the earlier public testnet generation. They should not be interpreted as full end-to-end transaction validation of the updated acquisition source.
+
+The updated acquisition source has separately demonstrated block production, block finalization, and application state commitment in a controlled development environment.
 
 ### Proposed Tokenomics Design
 
@@ -203,20 +246,19 @@ The current public testnet uses the test denomination `stake`. PSTN is not repre
 ---
 
 # Slide 7 — Development Evidence
-
 ## Two Distinct Development Milestones
 
 ### Pioneering Live Testnet
 
 ![Pioneering Live Testnet Dashboard](dashboard-live.png)
 
-The public Posithron testnet remains online and continues producing blocks at the time of this presentation.
+The public Posithron testnet has produced more than **502,000 blocks** and remains part of the project's operational development history.
 
-- More than **502,000 blocks** produced.
 - Represents an earlier software generation of Posithron.
 - Historically operated with four validator processes on a single server.
+- Has documented transaction-level demonstrations of core task and energy-related workflows.
 
-This operational history demonstrates the earlier testnet generation. It should not be interpreted as proof of distributed validator deployment, zero state divergence, or the performance of the updated acquisition source.
+This operational history demonstrates the earlier testnet generation. It should not be interpreted as proof of geographically distributed validator deployment, zero state divergence, or the performance of the updated acquisition source.
 
 ### Updated Acquisition Source
 
@@ -235,7 +277,6 @@ It has not been installed as a replacement for the existing public testnet.
 ---
 
 # Slide 8 — Security Engineering & Next Development Priorities
-
 ## Documented Engineering Improvements
 
 The updated acquisition source includes improvements in selected security-critical and economic execution paths.
@@ -264,30 +305,37 @@ Alignment of documented Heisenberg trade-off logic across relevant execution pat
 
 These improvements represent internal engineering work and do not constitute an independent security audit or a guarantee that every possible vulnerability has been eliminated.
 
-### Current Security Disclosures
+### Current Security and Economic Disclosures
 
 - No independent third-party security audit has been completed.
 - No active public Bug Bounty program is claimed.
 - The historical public testnet used a single-server deployment.
 - The updated acquisition source has been executed in a controlled development environment.
-- Economic assumptions require further simulation, stress testing, and real-world validation.
+- The economic model requires further simulation, stress testing, input calibration, and real-world validation.
+- The current implementation does not establish a shared normalization standard or a defined physical unit for the energy input values.
+- Further review of input limits and overflow safeguards remains necessary.
+- Privacy technologies such as ZKP, ZKML, and TEE are not represented as implemented features.
 - The project is not represented as Mainnet-ready.
 
 ### Next Development Priorities
 
 **Validator and Network Testing**
+
 - Distributed validator deployment.
 - Invariant and fuzz testing.
 - Cross-architecture testing.
 
 **Security and External Validation**
+
 - Independent security audit.
 - Security disclosure process.
 - Further access-control and adversarial testing.
 
 **Economic and Operational Validation**
+
 - Economic simulation and stress testing.
 - Further validation of reward assumptions.
+- Input normalization, limits, and overflow safeguards.
 - Development of the planned oracle architecture.
 - Production-readiness planning.
 
@@ -296,7 +344,6 @@ These are prospective development priorities, not commitments to deploy the upda
 ---
 
 # Slide 9 — Why Acquire Posithron?
-
 ## Acquire an Existing Foundation. Continue from an Established Starting Point.
 
 Posithron offers a potential acquisition opportunity for organizations seeking an existing blockchain foundation at the intersection of energy-related economics and AI computation.
@@ -337,16 +384,11 @@ The value of acquisition will depend on the buyer's capabilities, intended integ
 ---
 
 # Slide 10 — Acquisition Opportunity
-
 ## Posithron Protocol — Available for Strategic Acquisition
 
-**Current Indicative Asking Price: $80,000 USD**
+**Current Asking Price: $80,000 USD**
 
-Serious acquisition proposals are welcome.
-
-The asking price reflects the project's current development status and may be revised as further code verification, testing, security improvements, and technical milestones are completed.
-
-This indicative price does not represent a fixed ceiling on the project's potential strategic value.
+The asking price reflects the project's current development status, existing technical foundation, source code, application modules, economic implementation, and supporting documentation.
 
 ### Proposed Acquisition Scope
 
@@ -368,10 +410,12 @@ The precise scope of intellectual property, ownership rights, licenses, reposito
 1. Initial acquisition inquiry.
 2. Preliminary review of public documentation.
 3. Confidential technical due diligence under mutually agreed terms.
-4. Offer, negotiation, and agreement on transfer scope.
+4. Agreement on transfer scope and transaction conditions.
 5. Acquisition and technical handover.
 
 ### Contact
+
+For serious acquisition inquiries and confidential discussions:
 
 **Email:** m.a.nourbakhsh@gmail.com
 
