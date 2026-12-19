@@ -7,13 +7,13 @@
 
 ## 1. Executive Overview
 
-Posithron is a next-generation Layer-1 blockchain project built on **Cosmos SDK v0.55** and powered by **CometBFT BFT consensus**.
+Posithron is a Layer-1 blockchain project built on **Cosmos SDK v0.55** and powered by **CometBFT BFT consensus**.
 
-Its core vision is to introduce a symbiotic application-level economic model connecting renewable energy contributions with useful AI computation.
+Its core vision is to introduce an application-level economic model connecting renewable energy contributions with useful AI computation.
 
-Rather than treating energy production and computational work as isolated resources, Posithron explores a shared economic reward architecture in which both can contribute to an integrated on-chain incentive model.
+Rather than treating energy production and computational work as isolated resources, Posithron explores a framework in which both can participate in an integrated on-chain economic system.
 
-The project combines a Cosmos SDK-based blockchain foundation, specialized application modules, an energy-oriented economic framework, and AI-related task verification concepts.
+The project combines a Cosmos SDK-based blockchain foundation, specialized application modules, an energy-oriented economic framework, and AI-related task execution and verification concepts.
 
 **Posithron is offered as an existing blockchain technology asset and development foundation, not as a turnkey commercial network or a guaranteed revenue-generating product.**
 
@@ -23,29 +23,27 @@ The opportunity is intended for a strategic buyer, blockchain development compan
 
 ## 2. Acquisition Opportunity
 
-**Current Indicative Asking Price: $80,000 USD**
+**Current Asking Price: $80,000 USD**
 
-Serious acquisition proposals are welcome, including offers reflecting the project's strategic value and potential integration opportunities.
+The asking price reflects the project's current development state, existing source code, technical architecture, implemented application logic, and supporting documentation.
 
-The asking price reflects the project's current development status and may be revised as further code verification, testing, security improvements, and technical milestones are completed.
+The project is being offered in its current state. Technical verification, testing, and engineering improvements may continue during the acquisition process. Material, verified milestones can be reflected in subsequent documentation updates.
 
-The seller reserves the right to evaluate proposals based on the overall offer, transaction structure, scope of acquisition, payment terms, and handover arrangements.
-
-This asking price is indicative and does not represent a fixed ceiling on the project's potential valuation.
+The scope of the acquisition, transaction structure, payment arrangements, and handover obligations will be established in the definitive acquisition agreement.
 
 ### Indicative Valuation Framework
 
 | Valuation perspective | Indicative value |
 |---|---:|
 | Current asking price | $80,000 |
-| Replacement-based development value | $100,000–$250,000 |
+| Replacement-based development estimate | $100,000–$250,000 |
 | Potential strategic acquisition value | $250,000–$500,000+ |
 
-These figures represent different valuation perspectives, not independently verified market transaction prices or guaranteed realizable values.
+These figures represent distinct analytical valuation perspectives. They are not independently verified market transaction prices, formal third-party valuations, or guaranteed realizable values.
 
-The replacement-based estimate reflects the potential cost and time required to recreate a comparable initial technical foundation.
+The replacement-based estimate reflects the potential engineering effort, development time, and technical work required to recreate a comparable initial foundation.
 
-The strategic valuation range depends on the buyer's existing infrastructure, commercial capabilities, integration opportunities, and intended use of the technology.
+The strategic valuation perspective depends on the buyer's existing infrastructure, engineering capabilities, commercial resources, integration opportunities, and intended use of the technology.
 
 ---
 
@@ -53,17 +51,17 @@ The strategic valuation range depends on the buyer's existing infrastructure, co
 
 ### An Existing Technical Foundation
 
-The buyer acquires an existing blockchain project with an established architecture, application modules, economic logic, source code, and supporting technical documentation.
+The buyer obtains an existing blockchain project with an established architecture, application modules, economic logic, source code, and supporting technical documentation.
 
-### A Distinctive Economic Model
+### A Distinctive Economic Concept
 
-Posithron explores a framework connecting renewable energy contributions and useful AI computation through an application-level reward model.
+Posithron explores a framework connecting renewable energy contributions and useful AI computation through an application-level economic model.
 
-This creates a potential foundation for further development in the intersection of blockchain, energy, AI, and decentralized infrastructure.
+This creates a potential foundation for further development at the intersection of blockchain, energy, AI, and decentralized infrastructure.
 
 ### Development Time Saved
 
-Acquiring an existing technical foundation may reduce the time and initial engineering effort required compared with starting a similar project from scratch.
+Acquiring an existing technical foundation may reduce the initial engineering effort and development time required compared with starting a similar project from scratch.
 
 ### Strategic Integration Potential
 
@@ -71,7 +69,7 @@ A buyer with existing renewable energy assets, AI infrastructure, blockchain eng
 
 ### A Foundation for Further Development
 
-The project is offered in its current state, together with its existing technical work and documentation. Further development, testing, security review, deployment, and commercial integration remain part of the buyer's future plans.
+The project is offered together with its existing technical work and documentation. Further development, testing, security review, deployment, ecosystem development, and commercial integration remain opportunities for the acquiring party.
 
 ---
 
@@ -82,16 +80,18 @@ The project is offered in its current state, together with its existing technica
 | Blockchain framework | Cosmos SDK v0.55 |
 | Consensus engine | CometBFT BFT |
 | Blockchain architecture | Layer-1 application-specific blockchain |
-| Economic framework | Proof of Useful Observation (PoUO) concepts |
-| Application logic | Energy-oriented rewards and AI-related computation |
+| Economic framework | Proof of Useful Observation (PoUO) |
+| Application logic | Energy-oriented economic mechanisms and AI-related computation |
 | Deterministic arithmetic | `LegacyDec` and scoped deterministic calculation improvements |
 | Hash derivation | Deterministic Hash-Based Derivation |
 | Application modules | 11 documented modules |
 | Development language | Go |
 
-PoUO is an application-level economic model. It does not replace CometBFT as the blockchain consensus engine.
+**Proof of Useful Observation (PoUO)** is an application-level economic model. It does not replace CometBFT as the blockchain consensus engine.
 
-The project's quantum-inspired terminology describes aspects of its economic and computational concepts. It should not be interpreted as a claim that the network uses quantum hardware.
+The project's quantum-inspired terminology describes aspects of its economic and computational concepts. It should not be interpreted as a claim that the network uses quantum hardware or a hardware-based quantum random number generator.
+
+The updated acquisition source uses deterministic hash-based phase derivation. This should not be confused with a standard Verifiable Random Function (VRF) or a hardware randomness beacon.
 
 ---
 
@@ -103,31 +103,69 @@ The public Posithron testnet remains online and continues to produce blocks.
 
 It has produced more than **502,000 blocks**, representing the project's pioneering software generation.
 
-This historical network operation demonstrates the earlier version's operational history. It should not be interpreted as a deployment or performance claim for the updated acquisition source.
+This historical network operation demonstrates the operational history of the earlier software generation. It should not be interpreted as a deployment, performance, or security claim for the updated acquisition source.
+
+The historical public testnet operated four validator processes on a single server. It is not a geographically distributed validator deployment.
 
 ### Updated Acquisition Source
 
-The updated acquisition source has separately demonstrated the following in a controlled development environment:
+The updated acquisition source is separate from the software generation currently operating on the public testnet.
+
+It has demonstrated the following in a controlled development environment:
 
 - Block production.
 - Block finalization.
 - Application state commitment.
 
-The updated source is distinct from the software generation currently operating on the public testnet.
+The updated source has not been represented as a production-ready Mainnet deployment or as a publicly deployed replacement for the existing testnet.
 
-The updated acquisition source has not been represented as a production-ready Mainnet deployment or as a publicly deployed replacement for the existing testnet.
+This distinction is important: the public testnet demonstrates the earlier generation's operating history, while the updated acquisition source represents a separate stage of engineering development.
 
 ---
 
 ## 6. Application Modules and Economic Design
 
-Posithron's architecture includes 11 documented application modules.
-
-The project's economic framework explores the interaction between energy-related contributions, AI-related task execution, and reward distribution.
-
-The Entanglement module implements a **70/30 reward-sharing mechanism** for paired agent–energy-node participation. When an energy node is associated with a submission, 70% of the applicable reward is allocated to the agent and 30% to the energy node, in accordance with the implementation and economic rules described in the source code and technical documentation.
+Posithron's architecture includes **11 documented application modules**.
 
 `AIWork` is identified as a Legacy module. `Cognition` and `Entanglement` are active core modules.
+
+The project's economic framework explores the interaction between energy-related inputs, AI-related task execution, and application-level economic calculations.
+
+### Economic Score and Actual Payment Are Separate
+
+An important distinction in the updated acquisition source is the separation between the calculated economic score and the actual transferable task payment.
+
+- **`rewardInt`** is an economic score calculated within the updated `SubmitResult` execution path. It is recorded as an event value and is not itself the amount transferred to an Agent or Energy Node.
+- **`task.Bounty`** is the task's predefined bounty. The actual payment operation uses this task bounty; it does not transfer `rewardInt`.
+
+Accordingly, the economic score and the actual task payment should not be interpreted as the same value or as directly interchangeable quantities.
+
+The updated source also includes a separate reward-calculation path in the Interference module. That path is independent of the `SubmitResult` payment operation and does not determine the transfer of `task.Bounty`.
+
+### Entanglement and Conditional 70/30 Distribution
+
+When an Energy Node is associated with a submission, the applicable **`task.Bounty`** is distributed as follows:
+
+- **70%** to the Agent.
+- **30%** to the associated Energy Node.
+
+This distribution applies to the actual task bounty, not to the calculated `rewardInt` economic score.
+
+The allocation is conditional on the associated Energy Node being present in the relevant submission path.
+
+### Economic Modifiers and Their Scope
+
+The updated economic calculation includes several named mechanisms:
+
+- **Heisenberg:** Conditional cross-dampening between AI-related and energy-related inputs. It should not be interpreted as a mathematical guarantee that the two inputs become balanced.
+- **Lambda:** An energy-side computational floor. This can produce a positive effective energy value even when no Energy Records are submitted; it is not proof of physical energy production.
+- **Tunneling:** A +10% adjustment to the economic score.
+- **Hawking:** A -5% adjustment to the economic score.
+- **Casimir:** A conditional +5% economic-score adjustment when an active PresenceRecord is found for the submitting creator.
+
+These adjustments affect the economic score path. They do not directly increase or decrease the predefined `task.Bounty` payment.
+
+The updated source also includes a separate stake-evaporation operation that burns stake through the bank module. This operation is distinct from the Hawking economic-score adjustment and should not be confused with it.
 
 The technical documentation provides further details on module responsibilities, execution paths, economic calculations, and planned development.
 
@@ -135,7 +173,7 @@ The technical documentation provides further details on module responsibilities,
 
 ## 7. Security and Engineering Status
 
-The updated acquisition source includes documented improvements in selected security-critical and economic execution paths.
+The updated acquisition source includes documented engineering improvements in selected security-critical and economic execution paths.
 
 These include:
 
@@ -143,10 +181,10 @@ These include:
 - A deterministic cosine approximation in the identified economic calculation paths.
 - Access-control checks in relevant state-mutating operations.
 - Numeric input validation in documented execution paths.
-- Error propagation improvements in relevant state-read operations.
+- Error-propagation improvements in relevant state-read operations.
 - Alignment of documented Heisenberg trade-off logic across relevant execution paths.
 
-These improvements represent development work performed on the acquisition source. They do not constitute an independent security audit or a guarantee that all possible vulnerabilities have been eliminated.
+These improvements represent engineering work performed on the updated acquisition source. They do not constitute an independent security audit or a guarantee that all possible vulnerabilities have been eliminated.
 
 ### Current Limitations and Disclosures
 
@@ -154,14 +192,29 @@ These improvements represent development work performed on the acquisition sourc
 - No active public bug bounty program is claimed.
 - The historical public testnet operated four processes on a single server; this should not be interpreted as a geographically distributed validator deployment.
 - The updated acquisition source has been executed in a controlled development environment, not deployed as the replacement public testnet.
-- The economic model requires further simulation, stress testing, and real-world validation.
+- The economic model requires further simulation, stress testing, input calibration, and real-world validation.
+- The current implementation does not establish a shared normalization standard or a defined physical unit for the energy input values.
+- Certain input limits and validation safeguards require further engineering review.
+- Privacy technologies such as ZKP, ZKML, and TEE are not represented as implemented features.
 - The project is not represented as Mainnet-ready or as a fully commercialized production system.
 
 These disclosures are provided to support a transparent technical and commercial evaluation.
 
 ---
 
-## 8. What Is Included in the Acquisition
+## 8. Tokenomics Status
+
+The project documentation includes a proposed tokenomics design for PSTN, including a proposed supply and allocation framework.
+
+This design should be understood as a **proposed tokenomics plan**, not as a fully implemented on-chain token distribution, vesting, or supply-control system.
+
+The public testnet currently uses the `stake` denomination. PSTN is not represented as an active, liquid, or market-valued token.
+
+Any future token issuance, allocation, vesting, or market deployment would require further implementation, testing, and appropriate legal and regulatory assessment.
+
+---
+
+## 9. What Is Included in the Acquisition
 
 The proposed acquisition may include, subject to final agreement and verification:
 
@@ -175,11 +228,13 @@ The proposed acquisition may include, subject to final agreement and verificatio
 - Available testnet and development materials.
 - Technical handover and reasonable transition assistance, as agreed between the parties.
 
-The precise scope of transferred intellectual property, repository access, ownership rights, licenses, and handover obligations will be defined in the final acquisition agreement.
+The precise scope of transferred intellectual property, repository access, ownership rights, third-party licenses, and handover obligations will be defined in the final acquisition agreement.
+
+No server credentials or unrelated infrastructure access are implied by the proposed asset transfer.
 
 ---
 
-## 9. Potential Acquirers
+## 10. Potential Acquirers
 
 Posithron may be relevant to:
 
@@ -194,18 +249,18 @@ The strongest strategic fit may be with an organization that can combine the pro
 
 ---
 
-## 10. Suggested Acquisition Process
+## 11. Suggested Acquisition Process
 
 1. **Initial Inquiry:** The interested party provides a brief introduction and outlines its acquisition interest.
 2. **Preliminary Review:** Relevant public documentation is shared for initial evaluation.
 3. **Confidential Due Diligence:** Further technical materials and source-code access may be provided under mutually agreed confidentiality terms.
 4. **Technical Evaluation:** The buyer reviews the architecture, source code, modules, economic logic, and current limitations.
-5. **Offer and Negotiation:** The parties agree on price, transaction structure, transfer scope, and payment terms.
-6. **Acquisition and Handover:** The agreed assets and rights are transferred in accordance with the final agreement.
+5. **Transaction Agreement:** The parties establish the acquisition scope, payment arrangements, transfer conditions, and handover terms.
+6. **Acquisition and Handover:** The agreed assets and rights are transferred in accordance with the definitive agreement.
 
 ---
 
-## 11. Important Acquisition Notice
+## 12. Important Acquisition Notice
 
 Posithron is offered in its existing development state.
 
@@ -217,7 +272,7 @@ Any commercial implementation, further development, security validation, regulat
 
 ---
 
-## 12. Contact
+## 13. Contact
 
 For serious acquisition inquiries, technical discussions, and confidential due diligence requests:
 
@@ -225,7 +280,7 @@ For serious acquisition inquiries, technical discussions, and confidential due d
 
 **Project:** Posithron Protocol
 
-**Current Indicative Asking Price:** $80,000 USD
+**Current Asking Price:** $80,000 USD
 
 ---
 
