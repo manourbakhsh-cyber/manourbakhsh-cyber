@@ -321,11 +321,26 @@ These are known design and validation limitations. Defining consistent units, no
 
 ### 5.3 Heisenberg Conditional Cross-Dampening
 
-The Heisenberg mechanism applies conditional cross-dampening according to the configured threshold and coefficient parameters.
+In the updated `SubmitResult` implementation, Heisenberg is applied **before the base and interference components are calculated**.
 
-In the updated `SubmitResult` path, the relevant conditions use `thetaHundred`, while the reduction factor is based on `gamma`.
+The implementation first initializes the effective contribution values from the original inputs:
 
-Conceptually, the implementation applies a reduction to the opposite contribution's effective value when one contribution exceeds the configured threshold. When both contribution values exceed the threshold, the documented logic applies the reduction to both effective values.
+```go
+aiEffective := aiShare
+energyEffective := energyShare
+```
+
+It then evaluates the configured threshold conditions using `thetaHundred`.
+
+Conceptually:
+
+- When both contribution values exceed the threshold, the conditional reduction is applied to both effective values.
+- When only the AI-related value exceeds the threshold, the reduction is applied to the effective energy value.
+- When only the energy-related value exceeds the threshold, the reduction is applied to the effective AI value.
+
+The reduction factor is based on `gamma`.
+
+Heisenberg therefore modifies the effective values used by the subsequent economic calculation. It does not directly modify the original on-chain contribution records.
 
 This is a conditional mathematical adjustment, not a balancing guarantee.
 
@@ -335,7 +350,7 @@ The mechanism's long-term economic effectiveness requires further simulation and
 
 ### 5.4 Lambda Minimum-Floor Behavior
 
-The updated economic calculation also includes a Lambda-related minimum-floor rule for the effective energy value.
+In the updated `SubmitResult` execution path, the Lambda-related minimum-floor rule is applied **after Heisenberg and before the base economic calculation**.
 
 The documented implementation includes:
 
@@ -343,13 +358,17 @@ The documented implementation includes:
 - A minimum effective-energy floor based on `lambdaHundred`.
 - With the default Lambda value of `0.6`, the corresponding floor is `60` in the calculation's scaled representation.
 
-This is a computational rule within the economic model. It should not be interpreted as evidence that physical energy was supplied, nor as proof of a verified energy contribution.
+This rule operates on the effective energy value used in the subsequent calculation.
+
+It is a computational rule within the economic model. It should not be interpreted as evidence that physical energy was supplied, nor as proof of a verified energy contribution.
 
 The economic implications of this floor, including its interaction with zero-energy submissions, remain appropriate subjects for further simulation and design review.
 
 ### 5.5 Phase Derivation and Deterministic Inputs
 
-In the updated `SubmitResult` implementation, the phase input is derived from deterministic blockchain-related data.
+In the updated `SubmitResult` implementation, phase derivation takes place **after Heisenberg and the Lambda floor, and before the base and interference calculations**.
+
+The phase input is derived from deterministic blockchain-related data.
 
 The documented derivation uses:
 
@@ -365,7 +384,31 @@ This is a **deterministic hash-based derivation**, not a standard VRF, physical 
 
 The phase derivation does not establish a relationship with a renewable-energy production timestamp or a solar-generation peak.
 
-### 5.6 Deterministic Arithmetic
+### 5.6 Economic Score Calculation and Deterministic Arithmetic
+
+After Heisenberg, the Lambda floor, and phase derivation, the updated `SubmitResult` implementation calculates the base and interference components using the effective contribution values.
+
+The conceptual calculation is:
+
+\[
+\text{base} = \alpha A_{\text{effective}} + \beta B_{\text{effective}}
+\]
+
+\[
+\text{interference} =
+\gamma \cdot 2\sqrt{A_{\text{effective}}B_{\text{effective}}}
+\cos(\phi)
+\]
+
+The resulting economic score is scaled and converted to an integer representation:
+
+\[
+\text{rewardInt} =
+\operatorname{truncate}
+\left[
+(\text{base}+\text{interference})\times 1000
+\right]
+\]
 
 Deterministic execution is important in blockchain applications because validators must reach consistent state-transition results.
 
@@ -381,7 +424,23 @@ These improvements replace the earlier floating-point implementation in the iden
 
 The scope of these improvements should not be interpreted as a verified elimination of every floating-point operation throughout the entire codebase. Cross-architecture testing remains part of the security roadmap.
 
-### 5.7 Conditional Entanglement Payment Allocation
+### 5.7 Economic Score Adjustments
+
+After the initial economic score is calculated, the updated result-processing path applies the applicable economic-score adjustments.
+
+The documented sequence is:
+
+1. Tunneling adjustment: +10%.
+2. Hawking adjustment: -5%.
+3. Casimir adjustment: +5%, when the relevant `PresenceRecord` is in the `active` state.
+
+These adjustments apply to the calculated economic score. They do not directly increase or decrease the transferable `task.Bounty`.
+
+Casimir is conditional on the relevant active presence record. It is not a separate baseline payment or a mechanism that measures network recession.
+
+The separate Hawking stake-burning operation in the updated acquisition source should also not be confused with the Hawking economic-score adjustment.
+
+### 5.8 Conditional Entanglement Payment Allocation
 
 The Entanglement mechanism supports economic pairing between AI and Energy participants.
 
@@ -394,28 +453,17 @@ The split is applied to the actual `task.Bounty`, not to `rewardInt`.
 
 The payment amounts are processed through the relevant Cosmos SDK bank operations. This is a conditional allocation mechanism; it should not be described as an unconditional distribution of every calculated economic score.
 
-### 5.8 Complementary Economic Mechanisms
-
-The updated economic architecture includes several complementary mechanisms:
+### 5.9 Complementary Economic Mechanisms
 
 | Mechanism | Documented role |
 |---|---|
 | Interference | Calculates an economic score from AI-related and energy-related inputs |
-| Heisenberg | Applies conditional cross-dampening to effective contribution values |
+| Heisenberg | Applies conditional cross-dampening before the base and interference calculations |
+| Lambda | Establishes a minimum effective-energy floor before the base calculation |
 | Tunneling | Applies a trust-related economic-score adjustment |
 | Hawking | Applies an economic-score adjustment and provides separate stake-management functionality |
 | Casimir | Applies a 5% economic-score adjustment when the relevant PresenceRecord is active |
 | Entanglement | Supports participant association and conditional 70/30 task-bounty allocation |
-
-In the updated result-processing path, the documented score modifiers include:
-
-- Tunneling: +10%.
-- Hawking: -5%.
-- Casimir: +5%, when the relevant `PresenceRecord` is active.
-
-These adjustments apply to the economic score. They do not directly increase or decrease the transferable `task.Bounty`.
-
-The separate Hawking stake-burning operation in the updated acquisition source should also not be confused with the Hawking economic-score adjustment.
 
 The mechanisms represent the project's economic design. Their long-term incentive effectiveness requires additional simulation, stress testing, and real-world validation.
 
@@ -429,51 +477,59 @@ The following describes the logical transaction path and the distinction between
 
 ### 6.1 Transaction Lifecycle
 
+The updated `SubmitResult` execution path follows this sequence:
+
 1. **Transaction Submission**
 
    A client submits a `MsgSubmitResult` transaction through the available application interface.
 
-2. **Blockchain Processing**
-
-   The transaction enters the normal Cosmos SDK and CometBFT transaction-processing lifecycle.
-
-3. **Task Retrieval and Authorization**
+2. **Task Retrieval and Authorization**
 
    The Cognition workflow retrieves the relevant task and checks the applicable task and signer authorization conditions, including assigned-agent restrictions.
 
-4. **Input Validation**
+3. **Input Validation**
 
    Relevant inputs, including AI quality values, are parsed and validated. The current validation limitations described in Section 5.2 remain applicable.
 
-5. **On-Chain Data Retrieval**
+4. **On-Chain Record Retrieval**
 
    Relevant application records are accessed for economic calculations, including energy, trust, node, and participant-related information where applicable.
 
-6. **Economic Score Calculation**
+5. **Heisenberg Cross-Dampening**
 
-   The updated economic calculation path derives the base and interference components from the applicable contribution inputs and protocol parameters.
+   The Heisenberg conditions are evaluated using the original AI and energy contribution inputs. The mechanism updates the effective values used in subsequent calculations.
 
-7. **Heisenberg Cross-Dampening**
+6. **Lambda Floor**
 
-   The conditional Heisenberg rules are applied to the relevant effective contribution values. The resulting economic calculation is not a guarantee of equal or balanced contributions.
+   The Lambda minimum-floor rule is applied to the effective energy value after Heisenberg processing.
 
-8. **Economic Score Adjustments**
+7. **Phase Derivation**
 
-   The applicable Tunneling, Hawking, and Casimir score adjustments are applied under their respective conditions. The resulting `rewardInt` represents an economic score; it is not the task payment amount.
+   A deterministic hash-based phase input is derived from the task identifier and relevant block data.
 
-9. **Conditional Entanglement Payment Allocation**
+8. **Economic Score Calculation**
 
-   The application evaluates the applicable participant association conditions. When the relevant Energy Node association is present, the predefined `task.Bounty` is allocated using the implemented 70/30 split.
+   The base and interference components are calculated using the effective contribution values and derived phase. The initial `rewardInt` is then subject to the applicable Tunneling, Hawking, and conditional Casimir score adjustments.
 
-10. **Token Transfers and State Updates**
+9. **Value Separation**
 
-    The relevant bank transfers use `task.Bounty` as the payment amount, while the application updates the associated state and records the relevant economic information.
+   The calculated `rewardInt` remains an economic score recorded by the application. The predefined `task.Bounty`, retrieved from the task record, remains the separate source of the actual payment amount.
 
-11. **Block Finalization**
+10. **Entanglement Processing**
+
+    When the applicable Energy Node association condition is satisfied, the predefined `task.Bounty` is allocated using the implemented 70/30 split.
+
+11. **Bank Transfers and State Updates**
+
+    The relevant bank transfers use `task.Bounty` as the payment amount. The application updates the associated state and records relevant economic information.
+
+12. **Block Finalization**
 
     The transaction's state changes are committed through the normal block-finalization process.
 
 ### 6.2 Transaction Flow Diagram
+
+The diagram separates the economic-score path from the task-payment path. They are part of the same transaction workflow, but the payment amount is not derived from the economic score.
 
 ```text
                          Client
@@ -490,41 +546,50 @@ The following describes the logical transaction path and the distinction between
                            v
                 On-Chain Record Retrieval
                            |
-                           v
-                 Economic Calculation
+              ┌────────────┴────────────┐
+              |                         |
+              v                         v
+       ECONOMIC SCORE PATH          PAYMENT PATH
+              |                         |
+              v                         v
+     Heisenberg Cross-Dampening   Retrieve task.Bounty
+              |                  from Task Record
+              v                         |
+         Lambda Floor                    |
+              |                         |
+              v                         |
+        Phase Derivation                 |
+              |                         |
+              v                         |
+    Base + Interference Calculation     |
+              |                         |
+              v                         |
+     Initial Economic Score             |
+              |                         |
+              v                         |
+ Tunneling / Hawking / Casimir           |
+       Score Adjustments                 |
+              |                         |
+              v                         |
+          rewardInt                      |
+              |                         |
+              v                         |
+     Event / Score Recording             |
+              |                         |
+              |                         v
+              |                 Conditional Entanglement
+              |                    70/30 Allocation
+              |                         |
+              |                         v
+              |                    Bank Transfers
+              |                         |
+              └────────────┬────────────┘
                            |
                            v
-              Heisenberg Cross-Dampening
+                 Application State Updates
                            |
                            v
-               Economic Score Adjustments
-                  (Tunneling / Hawking /
-                    Conditional Casimir)
-                           |
-                           v
-                    ┌───────────────┐
-                    │  Value Split  │
-                    └───────┬───────┘
-                            |
-              ┌─────────────┴─────────────┐
-              |                           |
-              v                           v
-       rewardInt                     task.Bounty
-     Economic Score                Predefined Payment
-              |                           |
-              v                           v
-       Event / Score                 Conditional
-         Recording                 Entanglement 70/30
-                                          |
-                                          v
-                                  Cosmos SDK Bank
-                                     Transfers
-                                          |
-                                          v
-                                  State Updates
-                                          |
-                                          v
-                                  Block Finalization
+                    Block Finalization
 ```
 
 **The two values have separate roles:**
@@ -532,7 +597,7 @@ The following describes the logical transaction path and the distinction between
 - `rewardInt` is the calculated economic score and is recorded as economic information.
 - `task.Bounty` is the predefined task payment amount used by the bank-transfer operations.
 
-The diagram represents their separate roles in the workflow; it does not imply that `rewardInt` is converted into or used as the payment amount.
+The diagram does not imply that `rewardInt` is converted into, determines, or is used as the payment amount.
 
 The exact execution path depends on the transaction and applicable module conditions. Not every economic mechanism necessarily executes for every submitted result.
 
