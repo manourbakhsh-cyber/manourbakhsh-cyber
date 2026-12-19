@@ -1,9 +1,10 @@
 # POSITHRON PROTOCOL — TERM SHEET
+
 ## Proposed Strategic Asset Acquisition
 
-**Date:** December 2026
+Date: December 2026
 
-**Status:** Preliminary Discussion Document — Non-Binding
+Status: Preliminary Discussion Document — Non-Binding
 
 ---
 
@@ -11,23 +12,23 @@
 
 | Item | Detail |
 |---|---|
-| **Project** | Posithron Protocol |
-| **Seller** | m.a. Nourbakhsh |
-| **Contact** | m.a.nourbakhsh@gmail.com |
-| **Proposed Transaction** | Acquisition of transferable project assets and intellectual property owned by the Seller |
-| **Asking Price** | **USD 80,000 — Current Indicative Asking Price** |
-| **Structure** | Asset Purchase — not an equity or company-share acquisition |
-| **Payment Method** | To be mutually agreed and specified in the definitive acquisition agreement |
+| Project | Posithron Protocol |
+| Seller | m.a. Nourbakhsh |
+| Contact | m.a.nourbakhsh@gmail.com |
+| Proposed Transaction | Acquisition of transferable project assets and intellectual property owned by the Seller |
+| Asking Price | **USD 80,000 — Firm Asking Price (No OBO)** |
+| Structure | Asset Purchase — not an equity or company-share acquisition |
+| Payment Method | To be mutually agreed and specified in the definitive acquisition agreement |
 
 The proposed transaction concerns the acquisition of the Posithron Protocol technology assets and transferable rights owned by the Seller.
 
 The transaction does not include ownership of third-party software, open-source dependencies, or any other assets that the Seller does not own or is not legally authorized to transfer.
 
-The current asking price reflects the project's development status and may be revised as further code verification, testing, security improvements, and technical milestones are completed.
+The Seller's asking price is **USD 80,000 on a firm, no-OBO basis**.
 
-The asking price is indicative and does not represent a fixed ceiling on the project's potential strategic value.
+The Seller may continue technical testing and engineering improvements during the offering period. Such milestones do not automatically change the stated asking price.
 
-The final purchase consideration and transaction terms will be established in the definitive Asset Purchase Agreement.
+The final transaction terms, payment arrangements, asset inventory, and handover obligations will be established in the definitive Asset Purchase Agreement.
 
 ---
 
@@ -147,7 +148,7 @@ The Buyer acknowledges the following:
 - No active public Bug Bounty program is claimed.
 - The historical public testnet used a single-server deployment.
 - The updated acquisition source has been executed in a controlled development environment, not deployed as the replacement public testnet.
-- Full end-to-end transaction validation remains subject to further testing.
+- Full end-to-end transaction validation of the updated acquisition source remains subject to further testing.
 - The economic model requires additional simulation, stress testing, and real-world validation.
 - The project is not represented as Mainnet-ready.
 - No guarantee of commercial adoption, profitability, token value, or future network performance is provided.
@@ -227,31 +228,31 @@ No wallet address, private key, or confidential payment credential will appear i
 
 The following sequence is proposed, subject to the definitive agreement:
 
-**Step 1 — Preliminary Due Diligence**
+### Step 1 — Preliminary Due Diligence
 
 The Buyer reviews available public documentation and any other materials authorized for preliminary review.
 
-**Step 2 — Confidential Review**
+### Step 2 — Confidential Review
 
 Where necessary, the parties execute an NDA and arrange access to agreed confidential technical materials.
 
-**Step 3 — Definitive Agreement**
+### Step 3 — Definitive Agreement
 
-The parties agree on the final purchase price, asset inventory, transfer rights, payment method, escrow arrangements, and acceptance criteria.
+The parties confirm the USD 80,000 asking price, asset inventory, transfer rights, payment method, escrow arrangements, and acceptance criteria in the definitive agreement.
 
-**Step 4 — Escrow Funding**
+### Step 4 — Escrow Funding
 
 If escrow is selected, the Buyer deposits the agreed purchase consideration into the mutually selected escrow arrangement.
 
-**Step 5 — Source Preparation and Delivery**
+### Step 5 — Source Preparation and Delivery
 
 Before delivery, the Seller performs a reasonable review of the transfer package to identify and remove unintended private keys, passwords, API keys, credentials, and confidential infrastructure information.
 
 The Seller then transfers the agreed source code, repositories, commit history, documentation, and other listed assets through the agreed secure transfer method.
 
-**Step 6 — Buyer Verification**
+### Step 6 — Buyer Verification
 
-The Buyer receives a proposed verification period of **five business days** from confirmation of delivery.
+The Buyer receives a proposed verification period of five business days from confirmation of delivery.
 
 The verification period is intended to confirm:
 
@@ -264,7 +265,7 @@ Verification does not create an additional guarantee of Mainnet readiness, comme
 
 Any material discrepancy in the agreed deliverables must be reported in writing within the verification period.
 
-**Step 7 — Escrow Release**
+### Step 7 — Escrow Release
 
 Upon written acceptance by the Buyer, or expiration of the agreed verification period without a valid written notice of material non-delivery, the escrow provider may release the funds according to the separate escrow agreement.
 
@@ -355,7 +356,7 @@ The parties may exchange confidential technical, commercial, and transaction-rel
 
 The confidentiality obligations, permitted disclosures, duration, and remedies should be defined in a separate written Non-Disclosure Agreement (NDA).
 
-**Unless a separate NDA is executed, this Term Sheet does not independently create a binding confidentiality obligation.**
+Unless a separate NDA is executed, this Term Sheet does not independently create a binding confidentiality obligation.
 
 Any confidentiality obligations will be governed by the terms of the separately executed NDA.
 
@@ -371,7 +372,7 @@ In particular:
 
 - Neither party is obligated to complete the proposed transaction.
 - Neither party is required to transfer assets or pay the proposed consideration until a definitive Asset Purchase Agreement has been executed.
-- The proposed price and transaction structure remain subject to negotiation.
+- The Seller's stated asking price is **USD 80,000 on a firm, no-OBO basis**. Other transaction terms may be discussed, but no transaction is binding unless a definitive Asset Purchase Agreement is executed by both parties.
 - No exclusivity obligation is created unless separately agreed in writing.
 - The definitive agreement will prevail over this Term Sheet in the event of any inconsistency.
 
